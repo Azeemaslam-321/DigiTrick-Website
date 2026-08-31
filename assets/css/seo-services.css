@@ -38,10 +38,11 @@ a {
 
 .dt-hero {
   background:
-    radial-gradient(circle at 88% 16%, rgba(10, 229, 233, 0.22), transparent 28%),
-    linear-gradient(135deg, rgba(26, 26, 26, 0.94), rgba(35, 35, 35, 0.9)),
-    url("../img/hero-bg.jpg") center/cover;
-  padding: 86px 0 72px;
+    radial-gradient(circle at 85% 20%, rgba(10, 229, 233, 0.15), transparent 40%),
+    radial-gradient(circle at 15% 80%, rgba(11, 149, 168, 0.12), transparent 35%),
+    linear-gradient(135deg, #0f172a, #111827);
+  padding: 90px 0 75px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
   overflow: hidden;
 }
@@ -101,17 +102,18 @@ a {
   margin-bottom: 0;
 }
 
-.dt-muted {
-  color: #b7c2cc;
+.dt-muted,
+.text-muted {
+  color: #cbd5e1 !important;
 }
 
 .dt-card {
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 8px;
-  background: #2f2f2f;
-  padding: 26px;
+  border: 1px solid rgba(10, 229, 233, 0.2);
+  border-radius: 14px;
+  background: #111827;
+  padding: 28px;
   height: 100%;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   position: relative;
   overflow: hidden;
@@ -121,7 +123,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(10, 229, 233, .16), transparent 42%);
+  background: linear-gradient(135deg, rgba(10, 229, 233, 0.12), transparent 45%);
   opacity: 0;
   transition: opacity .25s ease;
   pointer-events: none;
@@ -129,8 +131,8 @@ a {
 
 .dt-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(10, 229, 233, .62);
-  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.34);
+  border-color: #0AE5E9;
+  box-shadow: 0 22px 48px rgba(10, 229, 233, 0.22);
 }
 
 .dt-card:hover::before {
@@ -138,16 +140,16 @@ a {
 }
 
 .dt-card i {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  background: rgba(10, 229, 233, .13);
+  border-radius: 12px;
+  background: rgba(10, 229, 233, 0.12);
   color: #0AE5E9;
   font-size: 26px;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
   position: relative;
   z-index: 1;
 }
@@ -164,19 +166,22 @@ a {
 .dt-card h3 {
   font-weight: 800;
   color: #ffffff;
+  font-size: 20px;
+  margin-bottom: 10px;
 }
 
 .dt-card p {
   line-height: 1.72;
-  color: #d6dee6;
+  color: #cbd5e1;
+  font-size: 0.95rem;
 }
 
 .dt-card .dt-small {
-  color: #0b95a8;
+  color: #0AE5E9;
   display: inline-block;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: .06em;
+  letter-spacing: .08em;
   margin-bottom: 8px;
   text-transform: uppercase;
 }
@@ -186,27 +191,31 @@ a {
 }
 
 .dt-band {
-  background: #202020;
+  background: #111827;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .dt-split-panel {
-  background: linear-gradient(135deg, #2c2c2c, #242424);
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 8px;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+  background: linear-gradient(135deg, #1e293b, #111827);
+  border: 1px solid rgba(10, 229, 233, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
   height: 100%;
-  padding: 30px;
+  padding: 32px;
 }
 
 .dt-split-panel h2,
 .dt-split-panel h3 {
   color: #ffffff;
   font-weight: 800;
+  margin-bottom: 14px;
 }
 
 .dt-split-panel p {
   line-height: 1.78;
-  color: #d6dee6;
+  color: #cbd5e1;
+  font-size: 0.95rem;
 }
 
 .dt-stat-grid {
@@ -217,22 +226,24 @@ a {
 }
 
 .dt-stat {
-  background: #343434;
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 8px;
-  padding: 16px;
+  background: #111827;
+  border: 1px solid rgba(10, 229, 233, 0.2);
+  border-radius: 12px;
+  padding: 18px;
 }
 
 .dt-stat strong {
-  color: #087f95;
+  color: #0AE5E9;
   display: block;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 800;
+  margin-bottom: 4px;
 }
 
 .dt-stat span {
-  color: #c2ccd5;
+  color: #94a3b8;
   font-size: 14px;
+  font-weight: 600;
 }
 
 .dt-process {
@@ -425,3 +436,194 @@ a {
     justify-content: center;
   }
 }
+
+/* ======================================================
+ * DigiTrick 3-Month IT Training Platform Styles
+ * ====================================================== */
+.dt-hero-badge {
+  background: #111827;
+  border: 1px solid rgba(10, 229, 233, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.dt-hero-badge small,
+.dt-hero-badge .text-muted,
+.text-muted,
+.dt-muted {
+  color: #94a3b8 !important;
+}
+
+.dt-badge-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(10, 229, 233, 0.15);
+  color: #0AE5E9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* Horizontal Process Stepper */
+.dt-process-stepper {
+  position: relative;
+}
+
+.dt-process-stepper::before {
+  content: "";
+  position: absolute;
+  top: 38px;
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background: linear-gradient(90deg, #0AE5E9, #38bdf8, #818cf8);
+  z-index: 1;
+}
+
+.dt-step-card {
+  position: relative;
+  z-index: 2;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 24px 18px;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.dt-step-card:hover {
+  transform: translateY(-5px);
+  border-color: #0AE5E9;
+}
+
+.dt-step-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2px solid #0AE5E9;
+  color: #0AE5E9;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  box-shadow: 0 0 15px rgba(10, 229, 233, 0.25);
+}
+
+@media (max-width: 991px) {
+  .dt-process-stepper::before {
+    display: none;
+  }
+}
+
+/* Realistic Certificate Mockup Container */
+.dt-certificate-frame {
+  background: linear-gradient(135deg, #0f172a, #111827);
+  border: 8px solid #1e293b;
+  border-radius: 16px;
+  padding: 30px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(10, 229, 233, 0.05);
+}
+
+.dt-cert-inner-border {
+  border: 2px dashed rgba(10, 229, 233, 0.4);
+  border-radius: 10px;
+  padding: 24px;
+  background: rgba(17, 24, 39, 0.7);
+}
+
+.dt-cert-seal {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0AE5E9, #087f95);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  box-shadow: 0 0 20px rgba(10, 229, 233, 0.4);
+}
+
+/* Card Hover Enhancements */
+.dt-card-clickable {
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Modern High-Conversion Registration Form Styles */
+.dt-form-card {
+  background: linear-gradient(145deg, #1e293b, #0f172a) !important;
+  border: 1px solid rgba(10, 229, 233, 0.3) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dt-input-group {
+  position: relative;
+}
+
+.dt-input-group .form-control,
+.dt-input-group .form-select {
+  background-color: #111827 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  padding-left: 44px !important;
+  height: 52px !important;
+  border-radius: 12px !important;
+  font-size: 0.95rem !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.dt-input-group .form-control::placeholder {
+  color: #64748b !important;
+}
+
+.dt-input-group .form-control:focus,
+.dt-input-group .form-select:focus {
+  background-color: #0f172a !important;
+  border-color: #0AE5E9 !important;
+  box-shadow: 0 0 15px rgba(10, 229, 233, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.dt-input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #0AE5E9;
+  font-size: 18px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.dt-input-group .form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230AE5E9'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+}
+
+.btn-whatsapp-cta {
+  background: linear-gradient(135deg, #25D366, #128C7E) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.btn-whatsapp-cta:hover {
+  background: linear-gradient(135deg, #128C7E, #075E54) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45) !important;
+  color: #ffffff !important;
+}
+
+.dt-card-clickable:hover {
+  transform: translateY(-6px);
+  border-color: #0AE5E9 !important;
+  box-shadow: 0 14px 30px rgba(10, 229, 233, 0.15) !important;
+}
+

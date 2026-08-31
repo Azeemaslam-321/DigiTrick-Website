@@ -1,0 +1,31 @@
+# ----------------------------------------------------------------------
+# Apache .htaccess configuration for DigiTrick Consultancy (digitrick.in)
+# ----------------------------------------------------------------------
+
+RewriteEngine On
+
+# 1. Force HTTPS and Canonical Host (https://digitrick.in)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.digitrick\.in$ [NC]
+RewriteRule ^(.*)$ https://digitrick.in/$1 [L,R=301]
+
+# 2. Training Programme Clean URL Rewrites
+RewriteRule ^training/web-software-development/?$ training-web-development.html [L,NC]
+RewriteRule ^training/app-development/?$ training-app-development.html [L,NC]
+RewriteRule ^training/seo-digital-marketing/?$ training-seo-digital-marketing.html [L,NC]
+RewriteRule ^training/qa-testing/?$ training-qa-testing.html [L,NC]
+RewriteRule ^training/cloud-hosting/?$ training-cloud-hosting.html [L,NC]
+RewriteRule ^training/internship-readiness/?$ training-internship-readiness.html [L,NC]
+
+# 3. Permanent 301 Redirects for Old/Legacy URLs & Varanasi Pages
+RewriteRule ^varanasi-.*$ https://digitrick.in/digital-marketing-lucknow.html [L,R=301,NC]
+RewriteRule ^best-digital-marketing-agency-in-varanasi.*$ https://digitrick.in/digital-marketing-lucknow.html [L,R=301,NC]
+RewriteRule ^bangalore-.*$ https://digitrick.in/digital-marketing-lucknow.html [L,R=301,NC]
+
+# 4. Security & Hygiene Headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

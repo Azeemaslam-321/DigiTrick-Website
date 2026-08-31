@@ -24,30 +24,172 @@
   <link href="assets/css/main.css?v=20260713c" rel="stylesheet">
   <style>
     .services-hero {
-      background: linear-gradient(120deg, rgba(10, 229, 233, .16), rgba(255,255,255,.96)), url("assets/img/working-3.jpg") center/cover;
-      padding: 86px 0 68px;
+      background: 
+        radial-gradient(circle at 85% 20%, rgba(10, 229, 233, 0.15), transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(11, 149, 168, 0.12), transparent 35%),
+        linear-gradient(135deg, #0f172a, #111827);
+      padding: 92px 0 75px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
     }
-    .services-hero h1 { font-size: clamp(34px, 4vw, 54px); font-weight: 800; line-height: 1.12; }
-    .service-pro-card { border: 1px solid #e8eef4; border-radius: 8px; padding: 28px; height: 100%; background: #fff; box-shadow: 0 14px 34px rgba(15,23,42,.06); transition: .25s ease; }
-    .service-pro-card:hover { transform: translateY(-6px); box-shadow: 0 18px 42px rgba(15,23,42,.12); }
-    .service-pro-card i { width: 54px; height: 54px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(10,229,233,.12); color: #0b95a8; font-size: 28px; margin-bottom: 18px; }
-    .service-pro-card h3 { font-size: 21px; font-weight: 800; }
-    .service-pro-card h3 a { color: #111827; }
-    .service-pro-card h3 a:hover { color: #0b95a8; }
-    .service-tag { display: inline-block; font-size: 12px; font-weight: 800; color: #0b95a8; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
-    .service-band { background: #f6fbfc; }
-    .service-list { list-style: none; padding-left: 0; }
-    .service-list li { position: relative; padding-left: 30px; margin-bottom: 12px; }
-    .service-list li:before { content: "\F26E"; font-family: "bootstrap-icons"; color: #0b95a8; position: absolute; left: 0; top: 1px; }
-    .service-detail-panel { border: 1px solid #dceef2; border-radius: 8px; padding: 24px; height: 100%; background: #fff; }
-    .service-detail-panel h3 { font-weight: 800; font-size: 20px; }
-    .service-detail-panel .icon { color: #0b95a8; font-size: 28px; margin-bottom: 12px; display: inline-block; }
-    .service-table { border: 1px solid #e1eef2; border-radius: 8px; overflow: hidden; background: #fff; }
-    .service-table .row-line { display: grid; grid-template-columns: 1fr 2fr 1.2fr; gap: 18px; padding: 18px 22px; border-bottom: 1px solid #eaf2f5; align-items: center; }
+    .services-hero h1 { font-size: clamp(34px, 4vw, 54px); font-weight: 800; line-height: 1.15; color: #ffffff; margin-bottom: 18px; }
+
+    /* Core Services & Pro Cards */
+    .service-pro-card {
+      border: 1px solid rgba(10, 229, 233, 0.2);
+      border-radius: 16px;
+      padding: 28px;
+      height: 100%;
+      background: #111827;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+      transition: all .25s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .service-pro-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(10, 229, 233, 0.25);
+      border-color: #0AE5E9;
+    }
+
+    .service-pro-card > i:first-child,
+    .service-pro-card .card-main-icon {
+      width: 54px;
+      height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(10, 229, 233, 0.12);
+      color: #0AE5E9;
+      font-size: 26px;
+      margin-bottom: 18px;
+    }
+
+    .service-pro-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; color: #ffffff; }
+    .service-pro-card h3 a { color: #ffffff; text-decoration: none; transition: color .2s ease; }
+    .service-pro-card h3 a:hover { color: #0AE5E9; }
+    .service-pro-card p { color: #cbd5e1 !important; font-size: 0.95rem; line-height: 1.6; margin-bottom: 16px; }
+
+    .service-list { list-style: none; padding-left: 0; margin-bottom: 22px; }
+    .service-list li { position: relative; padding-left: 28px; margin-bottom: 10px; color: #e2e8f0 !important; font-size: 0.92rem; line-height: 1.5; }
+    .service-list li:before { content: "\F26E"; font-family: "bootstrap-icons"; color: #0AE5E9; position: absolute; left: 0; top: 2px; font-weight: bold; }
+
+    .service-card-footer {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .service-card-footer .btn-enquiry {
+      background: linear-gradient(135deg, #0b95a8, #087f95);
+      color: #ffffff !important;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 20px;
+      border-radius: 50px;
+      border: none;
+      box-shadow: 0 4px 14px rgba(11, 149, 168, 0.3);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .service-card-footer .btn-enquiry:hover {
+      background: linear-gradient(135deg, #0AE5E9, #0b95a8);
+      box-shadow: 0 6px 18px rgba(10, 229, 233, 0.4);
+      transform: translateY(-2px);
+      color: #0f172a !important;
+    }
+    .service-card-footer .btn-enquiry:hover i {
+      color: #0f172a !important;
+    }
+    .service-card-footer .link-details {
+      color: #0AE5E9;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+    .service-card-footer .link-details:hover {
+      color: #ffffff;
+    }
+    .service-card-footer .link-details i {
+      font-size: 14px;
+      color: inherit !important;
+      background: none !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      transition: transform 0.2s ease;
+    }
+    .service-card-footer .link-details:hover i {
+      transform: translateX(4px);
+    }
+
+    .service-tag { display: inline-block; font-size: 12px; font-weight: 800; color: #0AE5E9; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+    .service-band { background: #111827; }
+
+    .service-detail-panel {
+      border: 1px solid rgba(10, 229, 233, 0.2);
+      border-radius: 14px;
+      padding: 26px;
+      height: 100%;
+      background: #1e293b;
+    }
+    .service-detail-panel h3 { font-weight: 800; font-size: 20px; color: #ffffff; margin-bottom: 8px; }
+    .service-detail-panel p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; margin-bottom: 0; }
+    .service-detail-panel .icon { color: #0AE5E9; font-size: 32px; margin-bottom: 14px; display: inline-block; }
+
+    .service-table { border: 1px solid rgba(10, 229, 233, 0.2); border-radius: 14px; overflow: hidden; background: #111827; }
+    .service-table .row-line { display: grid; grid-template-columns: 1fr 2fr 1.2fr; gap: 18px; padding: 20px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); align-items: center; color: #cbd5e1; }
     .service-table .row-line:last-child { border-bottom: 0; }
-    .service-table strong { color: #0b7285; }
-    .service-faq-item { border: 1px solid #e1eef2; border-radius: 8px; padding: 22px; height: 100%; background: #fff; }
-    .service-large-panel { border: 1px solid #dceef2; border-radius: 8px; padding: 30px; background: linear-gradient(135deg, #ffffff, #f5fcfd); height: 100%; }
+    .service-table strong { color: #0AE5E9; font-size: 1.05rem; font-weight: 800; }
+
+    .service-faq-item { border: 1px solid rgba(10, 229, 233, 0.2); border-radius: 12px; padding: 24px; height: 100%; background: #111827; }
+    .service-faq-item h3 { color: #ffffff; font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .service-faq-item p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 0; }
+
+    .service-large-panel {
+      border: 1px solid rgba(10, 229, 233, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      background: linear-gradient(135deg, #111827, #1e293b);
+      height: 100%;
+    }
+    .service-large-panel i { color: #0AE5E9; font-size: 32px; margin-bottom: 16px; display: inline-block; }
+    .service-large-panel h3 { font-size: 22px; font-weight: 800; color: #ffffff; margin-bottom: 12px; }
+    .service-large-panel p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; }
+
+    .addon-box {
+      border: 1px solid rgba(10, 229, 233, 0.2);
+      border-radius: 12px;
+      padding: 22px;
+      background: #111827;
+      height: 100%;
+    }
+    .addon-box h3 { color: #ffffff; font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .addon-box p { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 0; }
+
+    .service-mini-grid span {
+      display: inline-block;
+      border: 1px solid rgba(10, 229, 233, 0.3);
+      background: rgba(10, 229, 233, 0.08);
+      color: #0AE5E9;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 4px;
+    }
     .service-large-panel h3 { font-size: 23px; font-weight: 800; margin-bottom: 12px; }
     .service-large-panel i { color: #0b95a8; font-size: 34px; margin-bottom: 16px; display: inline-block; }
     .service-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -88,19 +230,21 @@
       <div class="container">
         <div class="row align-items-center gy-4">
           <div class="col-lg-8" data-aos="fade-up">
-            <span class="service-tag">Digital services in Lucknow and across India</span>
-            <h1>Website, App, Software, Marketing and IT Training Services</h1>
-            <p class="lead mt-3">A complete digital services suite for businesses, institutes, startups and professionals who need reliable execution, clear content, mobile-ready design and SEO-friendly structure.</p>
+            <span class="badge bg-dark border border-info px-3 py-2 rounded-pill fw-bold mb-3" style="color: #0AE5E9 !important; border-color: #0AE5E9 !important;">
+              <i class="bi bi-stars me-1"></i> Digital Services in Lucknow & Across India
+            </span>
+            <h1 class="text-white display-5 fw-extrabold mb-3">Website, App, Software, Marketing and IT Training Services</h1>
+            <p class="lead" style="color: #cbd5e1 !important; font-size: 1.15rem; line-height: 1.7;">A complete digital services suite for businesses, institutes, startups and professionals who need reliable execution, clear content, mobile-ready design and SEO-friendly structure.</p>
             <div class="d-flex flex-wrap gap-3 mt-4">
-              <a class="btn btn-primary btn-lg" href="index.html#contact">Send Enquiry</a>
-              <a class="btn btn-outline-dark btn-lg" href="index.html#contact"><i class="bi bi-send me-2"></i>Send Requirement</a>
+              <a class="btn btn-primary btn-lg px-4 py-3 fw-bold rounded-pill" href="index.html#contact" style="background: linear-gradient(135deg, #0b95a8, #087f95); border: none; box-shadow: 0 8px 20px rgba(11, 149, 168, 0.3);"><i class="bi bi-rocket-takeoff me-2"></i>Send Enquiry</a>
+              <a class="btn btn-outline-light btn-lg px-4 py-3 fw-bold rounded-pill" href="index.html#contact"><i class="bi bi-send me-2"></i>Send Requirement</a>
             </div>
           </div>
           <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="120">
-            <div class="service-pro-card">
-              <i class="bi bi-stars"></i>
-              <h3>One team, full stack support</h3>
-              <p>Planning, design, development, SEO, launch support and training guidance aligned to your business goals.</p>
+            <div class="service-pro-card" style="background: #111827; border: 1px solid rgba(10, 229, 233, 0.25); box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
+              <i class="bi bi-stars card-main-icon" style="color: #0AE5E9;"></i>
+              <h3 class="text-white fw-bold">One Team, Full Stack Support</h3>
+              <p class="text-light" style="color: #cbd5e1 !important; font-size: 0.98rem; line-height: 1.7;">Planning, design, development, SEO, launch support and training guidance aligned to your business goals.</p>
             </div>
           </div>
         </div>
@@ -114,15 +258,15 @@
       </div>
       <div class="container">
         <div class="row gy-4">
-          <div class="col-lg-4 col-md-6" data-aos="fade-up"><div class="service-pro-card"><i class="bi bi-laptop"></i><h3><a href="webdevelopment.html">Website Development</a></h3><p>Professional business websites, landing pages, portfolio sites, local SEO pages and web applications that clearly explain your services and convert visitors into enquiries.</p><ul class="service-list"><li>Responsive UI and fast-loading sections</li><li>SEO title, description and heading structure</li><li>Contact, enquiry-ready CTA, forms and map sections</li><li>Service pages for city and business keywords</li></ul></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="service-pro-card"><i class="bi bi-phone"></i><h3><a href="appdevelopment.html">App Development</a></h3><p>Android, iOS and cross-platform app planning for education, e-commerce, bookings, field teams, internal staff and customer engagement workflows.</p><ul class="service-list"><li>Feature planning and user journey mapping</li><li>Mobile UI screens and admin panel planning</li><li>API, dashboard and notification support</li><li>Launch-ready testing and improvement roadmap</li></ul></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="service-pro-card"><i class="bi bi-code-square"></i><h3><a href="software-development.html">Software Development</a></h3><p>Custom software for teams that want to reduce manual work, organize records and manage business operations from one structured system.</p><ul class="service-list"><li>CRM, leads and follow-up management</li><li>Dashboards, reports and role-based access</li><li>Workflow tools for approvals and tasks</li><li>Data forms, exports and admin controls</li></ul></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up"><div class="service-pro-card"><i class="bi bi-graph-up-arrow"></i><h3><a href="digital-marketing.html">Digital Marketing & SEO</a></h3><p>Marketing support for businesses that need better local visibility, stronger search pages and content that answers real customer questions.</p><ul class="service-list"><li>Local SEO and Google Business Profile support</li><li>Keyword planning for services and cities</li><li>Blog topics, landing pages and internal links</li><li>Lead-generation CTA and campaign pages</li></ul></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="service-pro-card"><i class="bi bi-mortarboard"></i><h3><a href="Training.html">IT Training & Internship</a></h3><p>Practical IT training and internship guidance designed for students, freshers, working professionals and corporate teams who need real project exposure.</p><ul class="service-list"><li>Web, app, software, QA, cloud and marketing basics</li><li>Live project tasks and portfolio guidance</li><li>Interview preparation and workplace habits</li><li>Online and offline learning options</li></ul></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="service-pro-card"><i class="bi bi-cpu"></i><h3><a href="ai-automation.html">AI Automation & Chatbot</a></h3><p>Add-on automation for websites, apps and support teams that need faster enquiry handling and fewer repetitive manual replies.</p><ul class="service-list"><li>FAQ chatbot and lead capture flows</li><li>enquiry handoff and enquiry routing</li><li>Internal notification and follow-up automation</li><li>Knowledge base planning for support teams</li></ul></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up"><div class="service-pro-card"><i class="bi bi-bag-check"></i><h3><a href="EcommerceSolution.html">E-commerce Solutions</a></h3><p>Online store setup and e-commerce experience planning for product catalogues, service bookings, payment flows and order enquiries.</p><ul class="service-list"><li>Catalogue and category structure</li><li>Checkout and order flow planning</li><li>Product SEO and conversion sections</li><li>Inventory and admin workflow guidance</li></ul></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="service-pro-card"><i class="bi bi-cloud-check"></i><h3><a href="cloud.html">Cloud Solutions</a></h3><p>Hosting, deployment and cloud planning support for websites, applications and growing software systems that need reliability and scalability.</p><ul class="service-list"><li>Deployment and hosting guidance</li><li>Backup and access planning</li><li>Cloud migration support</li><li>Performance and uptime-focused setup</li></ul></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="service-pro-card"><i class="bi bi-bug"></i><h3><a href="Testing.html">QA & Testing</a></h3><p>Quality assurance support before launch so websites, apps and software systems work properly across devices, forms and user journeys.</p><ul class="service-list"><li>Functional and UI testing</li><li>Bug reports and retesting</li><li>Form, CTA and mobile checks</li><li>Release-readiness review</li></ul></div></div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up"><div class="service-pro-card"><i class="bi bi-laptop card-main-icon"></i><h3><a href="index.html#contact">Website Development</a></h3><p>Professional business websites, landing pages, portfolio sites, local SEO pages and web applications that clearly explain your services and convert visitors into enquiries.</p><ul class="service-list"><li>Responsive UI and fast-loading sections</li><li>SEO title, description and heading structure</li><li>Contact, enquiry-ready CTA, forms and map sections</li><li>Service pages for city and business keywords</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="webdevelopment.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="service-pro-card"><i class="bi bi-phone card-main-icon"></i><h3><a href="index.html#contact">App Development</a></h3><p>Android, iOS and cross-platform app planning for education, e-commerce, bookings, field teams, internal staff and customer engagement workflows.</p><ul class="service-list"><li>Feature planning and user journey mapping</li><li>Mobile UI screens and admin panel planning</li><li>API, dashboard and notification support</li><li>Launch-ready testing and improvement roadmap</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="appdevelopment.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="service-pro-card"><i class="bi bi-code-square card-main-icon"></i><h3><a href="index.html#contact">Software Development</a></h3><p>Custom software for teams that want to reduce manual work, organize records and manage business operations from one structured system.</p><ul class="service-list"><li>CRM, leads and follow-up management</li><li>Dashboards, reports and role-based access</li><li>Workflow tools for approvals and tasks</li><li>Data forms, exports and admin controls</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="software-development.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up"><div class="service-pro-card"><i class="bi bi-graph-up-arrow card-main-icon"></i><h3><a href="index.html#contact">Digital Marketing & SEO</a></h3><p>Marketing support for businesses that need better local visibility, stronger search pages and content that answers real customer questions.</p><ul class="service-list"><li>Local SEO and Google Business Profile support</li><li>Keyword planning for services and cities</li><li>Blog topics, landing pages and internal links</li><li>Lead-generation CTA and campaign pages</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="digital-marketing.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="service-pro-card"><i class="bi bi-mortarboard card-main-icon"></i><h3><a href="index.html#contact">IT Training & Internship</a></h3><p>Practical IT training and internship guidance designed for students, freshers, working professionals and corporate teams who need real project exposure.</p><ul class="service-list"><li>Web, app, software, QA, cloud and marketing basics</li><li>Live project tasks and portfolio guidance</li><li>Interview preparation and workplace habits</li><li>Online and offline learning options</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="Training.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="service-pro-card"><i class="bi bi-cpu card-main-icon"></i><h3><a href="index.html#contact">AI Automation & Chatbot</a></h3><p>Add-on automation for websites, apps and support teams that need faster enquiry handling and fewer repetitive manual replies.</p><ul class="service-list"><li>FAQ chatbot and lead capture flows</li><li>enquiry handoff and enquiry routing</li><li>Internal notification and follow-up automation</li><li>Knowledge base planning for support teams</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="ai-automation.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up"><div class="service-pro-card"><i class="bi bi-bag-check card-main-icon"></i><h3><a href="index.html#contact">E-commerce Solutions</a></h3><p>Online store setup and e-commerce experience planning for product catalogues, service bookings, payment flows and order enquiries.</p><ul class="service-list"><li>Catalogue and category structure</li><li>Checkout and order flow planning</li><li>Product SEO and conversion sections</li><li>Inventory and admin workflow guidance</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="EcommerceSolution.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="service-pro-card"><i class="bi bi-cloud-check card-main-icon"></i><h3><a href="index.html#contact">Cloud Solutions</a></h3><p>Hosting, deployment and cloud planning support for websites, applications and growing software systems that need reliability and scalability.</p><ul class="service-list"><li>Deployment and hosting guidance</li><li>Backup and access planning</li><li>Cloud migration support</li><li>Performance and uptime-focused setup</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="cloud.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="service-pro-card"><i class="bi bi-bug card-main-icon"></i><h3><a href="index.html#contact">QA & Testing</a></h3><p>Quality assurance support before launch so websites, apps and software systems work properly across devices, forms and user journeys.</p><ul class="service-list"><li>Functional and UI testing</li><li>Bug reports and retesting</li><li>Form, CTA and mobile checks</li><li>Release-readiness review</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="Testing.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
         </div>
       </div>
     </section>
@@ -291,7 +435,8 @@
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.html" class="logo d-flex align-items-center"><span class="sitename">Digi Trick Consultancy</span></a>
-          <div class="footer-contact pt-3">
+          <p class="mt-2 text-white-50" style="font-size: 0.9rem;">DigiTrick Consultancy is the flagship digital IT and training brand of Ashford Pvt. Ltd., delivering end-to-end software, digital growth, and technical training solutions across India.</p>
+          <div class="footer-contact pt-2">
             <p>B-49, Tej Kumar Plaza,</p>
             <p>Hazratganj, Lucknow. 226001</p>
             
@@ -314,7 +459,7 @@
       </div>
     </div>
     <div class="container copyright text-center mt-4">
-      <p>© <span id="year"></span> <strong class="px-1 sitename">Digi Trick Consultancy</strong>. All Rights Reserved</p>
+      <p>© 2026 Ashford Pvt. Ltd. All Rights Reserved. (Operating as DigiTrick Consultancy)</p>
       <div class="credits">Designed & Developed by <a href="https://digitrick.in/">Digi Trick Consultancy</a></div>
     </div>
   </footer>
@@ -322,6 +467,16 @@
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/js/main.js?v=20260713"></script>
+  <script>
+    document.querySelectorAll('.service-pro-card').forEach(card => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', function(e) {
+        if (!e.target.closest('a') || e.target.closest('a').getAttribute('href') === 'index.html#contact') {
+          window.location.href = 'index.html#contact';
+        }
+      });
+    });
+  </script>
 </body>
 </html>
 

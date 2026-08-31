@@ -24,11 +24,16 @@
   <link href="assets/css/main.css?v=20260713c" rel="stylesheet">
   <style>
     .about-hero {
-      background: linear-gradient(120deg, rgba(10, 229, 233, .14), rgba(255,255,255,.94)), url("assets/img/hero-bg.jpg") center/cover;
-      padding: 92px 0 70px;
+      background: 
+        radial-gradient(circle at 85% 20%, rgba(10, 229, 233, 0.15), transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(11, 149, 168, 0.12), transparent 35%),
+        linear-gradient(135deg, #0f172a, #111827);
+      padding: 92px 0 75px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
     }
-    .about-hero h1 { font-size: clamp(34px, 4vw, 54px); font-weight: 800; line-height: 1.12; margin-bottom: 18px; }
-    .about-kicker { color: #0b95a8; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+    .about-hero h1 { font-size: clamp(34px, 4vw, 54px); font-weight: 800; line-height: 1.15; margin-bottom: 18px; color: #ffffff; }
+    .about-kicker { color: #0AE5E9; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
     .about-card { border: 1px solid #e8eef4; border-radius: 8px; padding: 28px; height: 100%; background: #fff; box-shadow: 0 14px 34px rgba(15,23,42,.06); }
     .about-card i { font-size: 30px; color: #0b95a8; margin-bottom: 14px; display: inline-block; }
     .metric { border-left: 3px solid #0AE5E9; padding-left: 18px; }
@@ -92,16 +97,20 @@
       <div class="container">
         <div class="row align-items-center gy-4">
           <div class="col-lg-7" data-aos="fade-up">
-            <div class="about-kicker">Lucknow based digital growth partner</div>
-            <h1>We Build Practical Digital Solutions for Businesses, Learners and Growing Teams</h1>
-            <p class="lead">Digi Trick Consultancy helps clients turn ideas into websites, apps, software systems, SEO campaigns and hands-on IT learning experiences that are clear, usable and growth focused.</p>
+            <span class="badge bg-dark border border-info px-3 py-2 rounded-pill fw-bold mb-3" style="color: #0AE5E9 !important; border-color: #0AE5E9 !important;">
+              <i class="bi bi-geo-alt me-1"></i> Lucknow Based Digital Growth Partner
+            </span>
+            <h1 class="text-white display-5 fw-extrabold mb-3">We Build Practical Digital Solutions for Businesses, Learners and Growing Teams</h1>
+            <p class="lead" style="color: #cbd5e1 !important; font-size: 1.15rem; line-height: 1.7;">Digi Trick Consultancy helps clients turn ideas into websites, apps, software systems, SEO campaigns and hands-on IT learning experiences that are clear, usable and growth focused.</p>
             <div class="d-flex flex-wrap gap-3 mt-4">
-              <a class="btn btn-primary btn-lg" href="services.html"><i class="bi bi-grid-1x2 me-2"></i>Explore Services</a>
-              <a class="btn btn-outline-dark btn-lg" href="index.html#contact">Send Enquiry</a>
+              <a class="btn btn-primary btn-lg px-4 py-3 fw-bold rounded-pill" href="services.html" style="background: linear-gradient(135deg, #0b95a8, #087f95); border: none; box-shadow: 0 8px 20px rgba(11, 149, 168, 0.3);"><i class="bi bi-grid-1x2 me-2"></i>Explore Services</a>
+              <a class="btn btn-outline-light btn-lg px-4 py-3 fw-bold rounded-pill" href="index.html#contact"><i class="bi bi-send me-2"></i>Send Enquiry</a>
             </div>
           </div>
           <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="120">
-            <img src="assets/img/services.jpg" class="img-fluid rounded shadow" alt="Digi Trick Consultancy digital services team">
+            <div class="rounded-4 p-2" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(10, 229, 233, 0.25); box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+              <img src="assets/img/services.jpg" class="img-fluid rounded-3" alt="Digi Trick Consultancy digital services team">
+            </div>
           </div>
         </div>
       </div>
@@ -165,6 +174,7 @@
           <div class="col-lg-5" data-aos="fade-right">
             <span class="about-kicker">Company profile</span>
             <h2>A Lucknow IT consultancy focused on practical digital growth</h2>
+            <p>DigiTrick Consultancy is the flagship digital IT and training brand of Ashford Pvt. Ltd., delivering end-to-end software, digital growth, and technical training solutions across India.</p>
             <p>Digi Trick Consultancy works with businesses that want a stronger online presence, clearer service communication and technology that supports day-to-day operations. We help clients move from scattered ideas to a proper digital structure: website pages, service content, enquiry flows, app screens, software modules, SEO basics and launch-ready communication.</p>
             <p>Our approach is simple: understand the requirement, organize the content, design the user journey, build clean pages or systems, test the important actions and keep the client informed. This makes the final work easier to use, easier to explain and easier to improve after launch.</p>
           </div>
@@ -354,7 +364,8 @@
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.html" class="logo d-flex align-items-center"><span class="sitename">Digi Trick Consultancy</span></a>
-          <div class="footer-contact pt-3">
+          <p class="mt-2 text-white-50" style="font-size: 0.9rem;">DigiTrick Consultancy is the flagship digital IT and training brand of Ashford Pvt. Ltd., delivering end-to-end software, digital growth, and technical training solutions across India.</p>
+          <div class="footer-contact pt-2">
             <p>B-49, Tej Kumar Plaza,</p>
             <p>Hazratganj, Lucknow. 226001</p>
             
@@ -377,7 +388,7 @@
       </div>
     </div>
     <div class="container copyright text-center mt-4">
-      <p>© <span id="year"></span> <strong class="px-1 sitename">Digi Trick Consultancy</strong>. All Rights Reserved</p>
+      <p>© 2026 Ashford Pvt. Ltd. All Rights Reserved. (Operating as DigiTrick Consultancy)</p>
       <div class="credits">Designed & Developed by <a href="https://digitrick.in/">Digi Trick Consultancy</a></div>
     </div>
   </footer>

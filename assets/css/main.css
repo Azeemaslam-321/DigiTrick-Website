@@ -2941,3 +2941,65 @@ section,
 .btn-light:focus {
   color: #087f95;
 }
+
+/*--------------------------------------------------------------
+# Mobile Sticky Bottom Action Bar (Conversion CTA)
+--------------------------------------------------------------*/
+.mobile-sticky-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99990;
+  background: #111827;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+  padding: 8px 12px;
+}
+
+.mobile-sticky-cta .cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.mobile-sticky-cta .cta-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  border-radius: 6px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.mobile-sticky-cta .cta-btn i {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.mobile-sticky-cta .cta-call {
+  background: #2563eb;
+}
+
+.mobile-sticky-cta .cta-whatsapp {
+  background: #16a34a;
+}
+
+.mobile-sticky-cta .cta-quote {
+  background: linear-gradient(135deg, #0AE5E9, #087f95);
+  color: #ffffff;
+}
+
+@media (min-width: 769px) {
+  .mobile-sticky-cta {
+    display: none !important;
+  }
+}
+
