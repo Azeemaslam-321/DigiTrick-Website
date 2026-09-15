@@ -137,7 +137,7 @@
         <li><a href="index.html#hero" class="active">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="services.html">Services</a></li>
-        <li><a href="projects.html">Projects</a></li>
+         <li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li>
         <li><a href="blog.html">Blogs</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
@@ -819,7 +819,7 @@
           <li><a href="index.html#hero">Home</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="projects.html">Projects</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li>
           <li><a href="blog.html">Blogs</a></li>
           <li><a href="termsofservice.html">Terms of Service</a></li>
           <li><a href="privacypolicy.html">Privacy Policy</a></li>
@@ -932,6 +932,18 @@
     });
   }
 
+  document.addEventListener("DOMContentLoaded", function() {
+    const mobileWhatsapp = document.getElementById("mobile-whatsapp");
+    if (mobileWhatsapp) {
+      mobileWhatsapp.addEventListener("click", function(e) {
+        e.preventDefault();
+        const whatsappNumber = ["916", "123", "6758"].join("");
+        const whatsappText = "Hello DigiTrick Consultancy, I want to discuss my requirement.";
+        window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(whatsappText), "_blank");
+      });
+    }
+  });
+</script>
 
   <!-- Mobile Sticky CTA Bar -->
   <div class="mobile-sticky-cta d-block d-md-none">
@@ -939,7 +951,7 @@
       <a href="mailto:Info@digitrick.in" class="cta-btn cta-call">
         <i class="bi bi-envelope-fill"></i> Email Us
       </a>
-      <a href="https://wa.me/919161236758?text=Hello%20DigiTrick%20Consultancy,%20I%20want%20to%20discuss%20my%20requirement." target="_blank" class="cta-btn cta-whatsapp">
+      <a href="#" id="mobile-whatsapp" class="cta-btn cta-whatsapp">
         <i class="bi bi-whatsapp"></i> WhatsApp
       </a>
       <a href="index.html#contact" class="cta-btn cta-quote">

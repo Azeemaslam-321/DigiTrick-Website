@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobs Admin | Digi Trick Consultancy</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0AE5E9">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+  <link href="https://fonts.googleapis.com/" rel="preconnect">
+  <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Poppins:wght@400;600;700;800&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/css/main.css?v=20260915" rel="stylesheet">
+  <style>
+    .admin-hero { background: radial-gradient(circle at 86% 14%, rgba(10,229,233,.2), transparent 34%), radial-gradient(circle at 10% 88%, rgba(8,127,149,.25), transparent 38%), linear-gradient(135deg, #101827, #17212f 58%, #123f49); color: #fff; padding: 92px 0 72px; position: relative; overflow: hidden; }
+    .admin-hero:before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,24,39,.96), rgba(16,24,39,.76) 58%, rgba(16,24,39,.45)); pointer-events: none; }
+    .admin-hero .container { position: relative; z-index: 1; }
+    .admin-hero h1 { color: #ffffff !important; font-size: clamp(38px, 5vw, 62px); font-weight: 800; line-height: 1.08; margin: 12px 0 18px; }
+    .admin-hero .lead { color: #d8e7ea !important; font-size: 1.12rem; line-height: 1.75; max-width: 860px; }
+    .admin-kicker { color: #0AE5E9; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+    .admin-hero-actions .btn { min-height: 56px; display: inline-flex; align-items: center; border-radius: 8px; font-weight: 800; }
+    .admin-summary-panel { background: rgba(255,255,255,.96); border: 1px solid rgba(10,229,233,.28); border-radius: 8px; padding: 28px; color: #111827; box-shadow: 0 24px 60px rgba(0,0,0,.24); }
+    .admin-summary-panel i { width: 54px; height: 54px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(10,229,233,.14); color: #087f95; font-size: 28px; margin-bottom: 18px; }
+    .admin-summary-panel h3 { color: #111827; font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+    .admin-summary-panel p { color: #536170; line-height: 1.65; margin-bottom: 18px; }
+    .admin-summary-list { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid #e1eef2; }
+    .admin-summary-list span { display: flex; align-items: center; gap: 10px; color: #253343; font-weight: 700; }
+    .admin-summary-list .bi { color: #0b95a8; }
+    .admin-card { background: #fff; border: 1px solid #e1eef2; border-radius: 8px; box-shadow: 0 16px 42px rgba(15,23,42,.08); padding: 26px; }
+    .admin-card .form-control, .admin-card .form-select { min-height: 50px; border-radius: 8px; border-color: #d7e8ec; }
+    .admin-card textarea.form-control { min-height: 112px; }
+    .admin-list-item { border: 1px solid #e1eef2; border-radius: 8px; padding: 18px; margin-bottom: 14px; background: #fff; }
+    .admin-pill { border: 1px solid #d9eef2; background: #f6fbfc; color: #0b7285; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; }
+    .admin-band { background: #f6fbfc; }
+    .admin-login-wrap { min-height: calc(100vh - 82px); display: flex; align-items: center; background: radial-gradient(circle at 85% 15%, rgba(10,229,233,.16), transparent 34%), linear-gradient(135deg, #101827, #17212f 58%, #123f49); padding: 72px 0; }
+    .admin-login-card { max-width: 460px; margin: 0 auto; background: rgba(255,255,255,.98); border: 1px solid rgba(10,229,233,.28); border-radius: 8px; padding: 30px; box-shadow: 0 24px 60px rgba(0,0,0,.24); }
+    .admin-login-card .icon { width: 58px; height: 58px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(10,229,233,.14); color: #087f95; font-size: 30px; margin-bottom: 18px; }
+    .admin-login-card h1 { color: #111827; font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+    .admin-login-card .form-control { min-height: 52px; border-radius: 8px; border-color: #d7e8ec; }
+    .admin-login-help { border: 1px solid #d9eef2; background: #f6fbfc; border-radius: 8px; padding: 12px 14px; color: #0b7285; font-weight: 700; }
+    .admin-login-error { display: none; border: 1px solid #f4b8b8; background: #fff5f5; color: #9b1c1c; border-radius: 8px; padding: 12px 14px; font-weight: 700; }
+    .admin-protected { display: none; }
+    body.admin-authenticated .admin-login-wrap { display: none; }
+    body.admin-authenticated .admin-protected { display: block; }
+    .admin-response-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-top: 14px; }
+    .admin-response-field { border: 1px solid #e1eef2; background: #fbfeff; border-radius: 8px; padding: 10px 12px; }
+    .admin-response-field span { display: block; color: #64748b; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+    .admin-response-field strong { color: #1f2937; font-weight: 700; overflow-wrap: anywhere; }
+    .admin-full-response { margin-top: 14px; border: 1px solid #e1eef2; border-radius: 8px; background: #f8fdfe; padding: 12px 14px; }
+    .admin-full-response summary { cursor: pointer; color: #087f95; font-weight: 800; }
+    .admin-full-response pre { white-space: pre-wrap; word-break: break-word; margin: 12px 0 0; color: #334155; font-size: 13px; }
+    @media (max-width: 767px) { .admin-response-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+      <a href="index.html" class="logo d-flex align-items-center me-auto"><div class="logo-text"><h1 class="sitename" style="margin:0; font-size:24px; font-weight:800; color:#000;">Digi<span style="color:#0AE5E9;">Trick</span></h1><small style="font-size:13px; color:#6c757d;">Consultancy Services</small></div></a>
+      <nav id="navmenu" class="navmenu"><ul><li><a href="index.html#hero">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="jobs.html" class="active">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blogs</a></li><li><a href="index.html#contact">Contact</a></li></ul><i class="mobile-nav-toggle d-xl-none bi bi-list"></i></nav>
+    </div>
+  </header>
+
+  <section id="adminLogin" class="admin-login-wrap">
+    <div class="container">
+      <form id="adminLoginForm" class="admin-login-card">
+        <div class="icon"><i class="bi bi-shield-lock"></i></div>
+        <h1>Admin Login</h1>
+        <p class="text-muted mb-4">Demo access for managing jobs and reviewing candidate applications.</p>
+        <div id="adminLoginError" class="admin-login-error mb-3">Invalid admin ID or password.</div>
+        <div class="mb-3"><label class="form-label fw-bold">Admin ID</label><input class="form-control" id="adminUser" autocomplete="username" required placeholder="Enter admin ID"></div>
+        <div class="mb-3"><label class="form-label fw-bold">Password</label><input class="form-control" id="adminPass" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
+        <div class="admin-login-help mb-3"><i class="bi bi-shield-check me-2"></i>Private admin access only.</div>
+        <button class="btn btn-primary btn-lg w-100" type="submit"><i class="bi bi-box-arrow-in-right me-2"></i>Login to Dashboard</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="main admin-protected">
+    <section class="admin-hero">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-8" data-aos="fade-up">
+            <span class="admin-kicker">Local jobs manager</span>
+            <h1>Jobs Admin Dashboard</h1>
+            <p class="lead mb-4">Add new openings, update role details, close filled positions and review submitted applications from one clean admin workspace. The public Browse Jobs page uses the same saved data in this browser.</p>
+            <div class="admin-hero-actions d-flex flex-wrap gap-3">
+              <a class="btn btn-primary btn-lg px-4" href="#jobForm"><i class="bi bi-plus-circle me-2"></i>Add New Job</a>
+              <a class="btn btn-outline-light btn-lg px-4" href="jobs.html"><i class="bi bi-eye me-2"></i>Preview Jobs</a><button class="btn btn-outline-light btn-lg px-4" id="adminLogout" type="button"><i class="bi bi-box-arrow-right me-2"></i>Logout</button>
+            </div>
+          </div>
+          <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="120">
+            <div class="admin-summary-panel">
+              <i class="bi bi-kanban"></i>
+              <h3>Career Control Center</h3>
+              <p>Manage active roles, shortlist-ready descriptions and locally captured candidate applications.</p>
+              <div class="admin-summary-list">
+                <span><i class="bi bi-check-circle"></i> Add and edit job posts</span>
+                <span><i class="bi bi-check-circle"></i> Open or close positions</span>
+                <span><i class="bi bi-check-circle"></i> Review submitted profiles</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section admin-band">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-5" data-aos="fade-up">
+            <div class="admin-card">
+              <h2 class="h4 fw-bold mb-3" id="formTitle">Add New Job</h2>
+              <form id="jobForm">
+                <input type="hidden" name="id">
+                <div class="row g-3">
+                  <div class="col-12"><label class="form-label fw-bold">Job Title</label><input class="form-control" name="title" required placeholder="Frontend Developer Intern"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold">Category</label><input class="form-control" name="category" required placeholder="Web Development"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold">Type</label><input class="form-control" name="type" placeholder="Internship / Full Time"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold">Mode</label><input class="form-control" name="mode" placeholder="On-site / Hybrid"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold">Location</label><input class="form-control" name="location" placeholder="Lucknow"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold">Experience</label><input class="form-control" name="experience" placeholder="Fresher to 1 year"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold">Salary</label><input class="form-control" name="salary" placeholder="As per interview"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold">Deadline</label><input class="form-control" name="deadline" placeholder="Open"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold">Status</label><select class="form-select" name="status"><option>Open</option><option>Closed</option></select></div>
+                  <div class="col-12"><label class="form-label fw-bold">Short Description</label><textarea class="form-control" name="summary" required></textarea></div>
+                  <div class="col-12"><label class="form-label fw-bold">Responsibilities</label><textarea class="form-control" name="responsibilities" placeholder="One responsibility per line"></textarea></div>
+                  <div class="col-12"><label class="form-label fw-bold">Skills</label><input class="form-control" name="skills" placeholder="HTML, CSS, JavaScript"></div>
+                  <div class="col-12 d-flex flex-wrap gap-2"><button class="btn btn-primary" type="submit"><i class="bi bi-save me-2"></i>Save Job</button><button class="btn btn-outline-primary" type="button" id="resetForm"><i class="bi bi-x-circle me-2"></i>Clear</button><button class="btn btn-outline-primary" type="button" id="restoreJobs"><i class="bi bi-arrow-counterclockwise me-2"></i>Restore Default</button></div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+            <div class="admin-card mb-4"><div class="d-flex flex-wrap justify-content-between gap-3 align-items-center"><div><h2 class="h4 fw-bold mb-1">Current Jobs</h2><p class="text-muted mb-0">Changes reflect on jobs.html in the same browser.</p></div><a class="btn btn-primary" href="jobs.html"><i class="bi bi-eye me-2"></i>Preview Jobs</a></div></div>
+            <div id="adminJobs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="admin-card" data-aos="fade-up">
+          <div class="d-flex flex-wrap justify-content-between gap-3 align-items-center mb-3"><div><h2 class="h4 fw-bold mb-1">Submitted Applications</h2><p class="text-muted mb-0">Applications submitted from this browser are shown here for quick review.</p></div><button class="btn btn-outline-primary" id="clearApplications" type="button"><i class="bi bi-trash3 me-2"></i>Clear Applications</button></div>
+          <div id="applicationsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer dark-background admin-protected"><div class="container footer-top"><div class="row gy-4"><div class="col-lg-4 col-md-6 footer-about"><a href="index.html" class="logo d-flex align-items-center"><span class="sitename">Digi Trick Consultancy</span></a><p class="mt-2 text-white-50">Careers admin for website jobs and internship listings.</p><div class="footer-contact pt-2"><p>B-49, Tej Kumar Plaza</p><p>Hazratganj, Lucknow. 226001</p><p><strong>Email:</strong> <span>Info@digitrick.in</span></p></div></div><div class="col-lg-2 col-md-3 footer-links"><h4>Useful Links</h4><ul><li><a href="index.html#hero">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blogs</a></li></ul></div><div class="col-lg-3 col-md-4 footer-links"><h4>Admin Actions</h4><ul><li><a href="#jobForm">Add Job</a></li><li><a href="#adminJobs">Manage Jobs</a></li><li><a href="#applicationsList">View Applications</a></li></ul></div><div class="col-lg-3 col-md-12 footer-newsletter"><h4>Public Page</h4><p>Check how candidates will see open roles.</p><a class="btn btn-primary" href="jobs.html">Browse Jobs</a></div></div></div></footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <div id="preloader"></div>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/js/jobs-data.js?v=20260915"></script>
+  <script src="assets/js/main.js?v=20260915"></script>
+  <script>
+    const form = document.getElementById("jobForm");
+    const formTitle = document.getElementById("formTitle");
+    const adminJobs = document.getElementById("adminJobs");
+    const applicationsList = document.getElementById("applicationsList");
+
+    function getFormJob() {
+      const data = Object.fromEntries(new FormData(form).entries());
+      return {
+        ...data,
+        id: data.id || data.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || Date.now().toString(),
+        responsibilities: data.responsibilities.split("\n").map((item) => item.trim()).filter(Boolean),
+        skills: data.skills.split(",").map((item) => item.trim()).filter(Boolean)
+      };
+    }
+
+    function fillForm(job) {
+      if (!job) return;
+      formTitle.textContent = "Edit Job";
+      Object.entries(job).forEach(([key, value]) => {
+        if (!form.elements[key]) return;
+        form.elements[key].value = Array.isArray(value) ? value.join(key === "skills" ? ", " : "\n") : value;
+      });
+      window.scrollTo({ top: form.offsetTop - 120, behavior: "smooth" });
+    }
+
+    function resetForm() {
+      form.reset();
+      form.elements.id.value = "";
+      form.elements.status.value = "Open";
+      formTitle.textContent = "Add New Job";
+    }
+
+    function renderAdminJobs() {
+      const jobs = window.DigiTrickJobs.getJobs();
+      adminJobs.innerHTML = jobs.map((job) => `
+        <div class="admin-list-item">
+          <div class="d-flex flex-wrap justify-content-between gap-3">
+            <div><h3 class="h5 fw-bold mb-2">${job.title}</h3><div class="d-flex flex-wrap gap-2 mb-2"><span class="admin-pill">${job.category}</span><span class="admin-pill">${job.location}</span><span class="admin-pill">${job.type}</span><span class="admin-pill">${job.status}</span></div><p class="text-muted mb-0">${job.summary}</p></div>
+            <div class="d-flex gap-2 align-items-start"><button class="btn btn-outline-primary btn-sm" data-edit="${job.id}" type="button"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-primary btn-sm" data-delete="${job.id}" type="button"><i class="bi bi-trash3"></i></button></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", "\"": "&quot;" }[char]));
+    }
+
+    function displayValue(value, fallback = "Not shared") {
+      if (Array.isArray(value)) return value.length ? value.join(", ") : fallback;
+      if (value === 0 || value === "0") return "0";
+      return value ? String(value) : fallback;
+    }
+
+    function responseField(label, value) {
+      return `<div class="admin-response-field"><span>${escapeHtml(label)}</span><strong>${escapeHtml(displayValue(value))}</strong></div>`;
+    }
+
+    function renderApplications() {
+      const applications = window.DigiTrickJobs.getApplications();
+      applicationsList.innerHTML = applications.length ? applications.map((app) => {
+        const skillText = displayValue(app.skills);
+        const submittedAt = app.submittedAt ? new Date(app.submittedAt).toLocaleString() : "Not available";
+        const safeJson = JSON.stringify({ ...app, resumeFileData: app.resumeFileData ? "[Uploaded resume stored locally]" : undefined }, null, 2);
+        const resumeDownload = app.resumeFileData ? `<a class="btn btn-outline-primary btn-sm" download="${escapeHtml(app.resumeFileName || "resume")}" href="${app.resumeFileData}"><i class="bi bi-download me-1"></i>Download Resume</a>` : "";
+        const resumeLink = app.resume ? `<a class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener" href="${escapeHtml(app.resume)}"><i class="bi bi-link-45deg me-1"></i>Resume URL</a>` : "";
+        return `
+        <div class="admin-list-item">
+          <div class="d-flex flex-wrap justify-content-between gap-2 align-items-start">
+            <div><h3 class="h5 fw-bold mb-1">${escapeHtml(app.name || "Applicant")}</h3><p class="text-muted mb-0">${escapeHtml(app.jobTitle || "Role not selected")}</p></div>
+            <span class="admin-pill">${escapeHtml(submittedAt)}</span>
+          </div>
+          <div class="admin-response-grid">
+            ${responseField("Email", app.email)}
+            ${responseField("Phone", app.phone)}
+            ${responseField("Current Location", app.currentLocation || app.city)}
+            ${responseField("Total Experience", app.totalExperience ? `${app.totalExperience} years` : app.experience)}
+            ${responseField("Current Company", app.currentCompany)}
+            ${responseField("Qualification", app.qualification)}
+            ${responseField("Current CTC", app.currentCtc)}
+            ${responseField("Expected CTC", app.expectedCtc)}
+            ${responseField("Notice Period", app.noticePeriod)}
+            ${responseField("Portfolio", app.portfolio)}
+            ${responseField("Skills", skillText)}
+            ${responseField("Resume File", app.resumeFileName || app.resume)}
+          </div>
+          <div class="mt-3"><strong>Message / Response:</strong><p class="mt-1 mb-0 text-muted">${escapeHtml(app.message || "Not shared")}</p></div>
+          <div class="d-flex flex-wrap gap-2 mt-3">${resumeDownload}${resumeLink}</div>
+          <details class="admin-full-response"><summary>View full saved response</summary><pre>${escapeHtml(safeJson)}</pre></details>
+        </div>`;
+      }).join("") : `<div class="alert alert-info border-0">No applications submitted from this browser yet.</div>`;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const job = getFormJob();
+      const jobs = window.DigiTrickJobs.getJobs();
+      const index = jobs.findIndex((item) => item.id === job.id);
+      if (index >= 0) jobs[index] = job;
+      else jobs.unshift(job);
+      window.DigiTrickJobs.saveJobs(jobs);
+      resetForm();
+      renderAdminJobs();
+    });
+
+    adminJobs.addEventListener("click", (event) => {
+      const editId = event.target.closest("[data-edit]")?.dataset.edit;
+      const deleteId = event.target.closest("[data-delete]")?.dataset.delete;
+      const jobs = window.DigiTrickJobs.getJobs();
+      if (editId) fillForm(jobs.find((job) => job.id === editId));
+      if (deleteId) {
+        window.DigiTrickJobs.saveJobs(jobs.filter((job) => job.id !== deleteId));
+        renderAdminJobs();
+      }
+    });
+
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const adminLoginError = document.getElementById("adminLoginError");
+    const adminLogout = document.getElementById("adminLogout");
+
+    function unlockAdmin() {
+      document.body.classList.add("admin-authenticated");
+      renderAdminJobs();
+      renderApplications();
+    }
+
+    if (sessionStorage.getItem("digitrick_admin_demo_auth") === "true") {
+      unlockAdmin();
+    }
+
+    adminLoginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const user = document.getElementById("adminUser").value.trim();
+      const pass = document.getElementById("adminPass").value.trim();
+      if (user === "digitrick@123" && pass === "Heydigitrick@123") {
+        sessionStorage.setItem("digitrick_admin_demo_auth", "true");
+        adminLoginError.style.display = "none";
+        unlockAdmin();
+      } else {
+        adminLoginError.style.display = "block";
+      }
+    });
+
+    adminLogout.addEventListener("click", () => {
+      sessionStorage.removeItem("digitrick_admin_demo_auth");
+      document.body.classList.remove("admin-authenticated");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("resetForm").addEventListener("click", resetForm);
+    document.getElementById("restoreJobs").addEventListener("click", () => { window.DigiTrickJobs.saveJobs(window.DigiTrickJobs.seedJobs); renderAdminJobs(); resetForm(); });
+    document.getElementById("clearApplications").addEventListener("click", () => { window.DigiTrickJobs.clearApplications(); renderApplications(); });
+  </script>
+</body>
+</html>
