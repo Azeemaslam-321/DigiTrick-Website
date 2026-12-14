@@ -10,6 +10,15 @@ RewriteCond %{HTTP_HOST} ^www\.digitrick\.in$ [NC]
 RewriteRule ^(.*)$ https://digitrick.in/$1 [L,R=301]
 
 # 2. Training Programme Clean URL Rewrites
+<IfModule mod_dir.c>
+  # This real directory is intentionally served at a slashless canonical URL.
+  <If "%{REQUEST_URI} == '/corporate-training'">
+    DirectorySlash Off
+  </If>
+</IfModule>
+RewriteCond %{THE_REQUEST} \s/+corporate-training(?:/index\.html|/)[?\s] [NC]
+RewriteRule ^corporate-training/(?:index\.html)?$ /corporate-training [R=301,L,NC]
+RewriteRule ^corporate-training$ corporate-training/index.html [L,NC]
 RewriteRule ^training/web-software-development/?$ training-web-development.html [L,NC]
 RewriteRule ^training/app-development/?$ training-app-development.html [L,NC]
 RewriteRule ^training/seo-digital-marketing/?$ training-seo-digital-marketing.html [L,NC]
@@ -18,6 +27,13 @@ RewriteRule ^training/cloud-hosting/?$ training-cloud-hosting.html [L,NC]
 RewriteRule ^training/internship-readiness/?$ training-internship-readiness.html [L,NC]
 
 # 3. Permanent 301 Redirects for Old/Legacy URLs & Varanasi Pages
+RewriteRule ^projects\.html$ /webdevelopment.html#web-projects [R=301,L,NE,NC]
+RewriteRule ^portfolio-details\.html$ /webdevelopment.html#web-projects [R=301,L,NE,NC]
+RewriteRule ^blog-details\.html$ /blog.html [R=301,L,NC]
+RewriteRule ^(?:EcommerceSolution|ecommerce)\.html$ /webdevelopment.html#e-commerce [R=301,L,NE,NC]
+RewriteRule ^(?:ai-automation|chatbot|cloud|testing)\.html$ - [G,NC]
+RewriteCond %{QUERY_STRING} (^|&)service=(cloud|qa)(&|$) [NC]
+RewriteRule ^service-details\.html$ - [G,NC]
 RewriteRule ^varanasi-.*$ https://digitrick.in/digital-marketing-lucknow.html [L,R=301,NC]
 RewriteRule ^best-digital-marketing-agency-in-varanasi.*$ https://digitrick.in/digital-marketing-lucknow.html [L,R=301,NC]
 RewriteRule ^bangalore-.*$ https://digitrick.in/digital-marketing-lucknow.html [L,R=301,NC]

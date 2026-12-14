@@ -1,27 +1,8 @@
 <?php
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $to = "digitrickk@gmail.com";  // 👉 replace with your email address
-    $from = $_POST['email']; 
-    $name = $_POST['name'];
-    $subject = $_POST['subject'];
-    $message = $_POST['message'];
+declare(strict_types=1);
 
-    $headers = "From: $from" . "\r\n";
-    $headers .= "Reply-To: $from" . "\r\n";
-    $headers .= "Content-Type: text/html; charset=UTF-8" . "\r\n";
-
-    $body = "
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> $name</p>
-        <p><strong>Email:</strong> $from</p>
-        <p><strong>Subject:</strong> $subject</p>
-        <p><strong>Message:</strong><br>$message</p>
-    ";
-
-    if (mail($to, "Contact Form: " . $subject, $body, $headers)) {
-        echo "success";
-    } else {
-        echo "failed";
-    }
-}
-?>
+// Retired endpoint. The contact form now prepares a WhatsApp message in the browser.
+http_response_code(410);
+header('Content-Type: text/plain; charset=utf-8');
+header('Cache-Control: no-store');
+echo 'This form endpoint has moved. Use the Contact section on the Digi Trick Consultancy homepage.';

@@ -45,11 +45,12 @@
     .jobs-search-panel { background: #fff; border: 1px solid #dceff2; border-radius: 8px; box-shadow: 0 18px 48px rgba(15,23,42,.13); padding: 22px; }
     .jobs-search-panel .form-control, .jobs-search-panel .form-select { min-height: 52px; border-color: #d7e8ec; border-radius: 8px; }
     .jobs-chip { border: 1px solid #cceff4; background: #f4fdfe; color: #087f95; font-weight: 700; border-radius: 999px; padding: 8px 13px; cursor: pointer; transition: .25s; }
-    .jobs-chip:hover { background: #0AE5E9; color: #fff; }
+    .jobs-chip:hover { background: #e0f7f8; color: #004b58; }
     .career-stat, .job-card, .career-card { background: #fff; border: 1px solid #e1eef2; border-radius: 8px; box-shadow: 0 12px 34px rgba(15,23,42,.06); height: 100%; transition: .25s ease; }
     .career-stat { padding: 24px; }
     .career-stat strong { display: block; color: #087f95; font-size: 34px; font-weight: 800; }
-    .job-card { padding: 26px; position: relative; overflow: hidden; }
+    .job-card { padding: 26px; position: relative; overflow: hidden; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+    .job-card > .btn { align-self: flex-start; margin-top: auto; }
     .job-card:before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, #0AE5E9, #087f95); }
     .job-card:hover, .career-card:hover { transform: translateY(-5px); box-shadow: 0 18px 44px rgba(15,23,42,.12); }
     .job-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
@@ -58,18 +59,40 @@
     .career-band { background: #f6fbfc; }
     .career-card { padding: 24px; }
     .career-card i { color: #0b95a8; font-size: 34px; margin-bottom: 13px; display: inline-block; }
-    .jobs-cta { background: linear-gradient(135deg, #0bbdd3, #087f95); color: #fff; }
+    .jobs-cta { --heading-color: #fff; background: #006575; color: #fff; }
+    .jobs-cta p { color: #eefafa; }
     @media (max-width: 575px) { .jobs-hero { padding: 72px 0 64px; } .jobs-hero h1 { font-size: 36px; } .jobs-search { margin-top: -26px; } .job-card, .career-card, .hero-career-panel { padding: 22px; } }
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage","name":"Browse Jobs & Internships | Digi Trick Consultancy","url":"https://digitrick.in/jobs.html","description":"IT jobs and internships in web development, app development, software development, SEO, digital marketing, QA and UI/UX.","publisher":{"@type":"Organization","name":"Digi Trick Consultancy","url":"https://digitrick.in/"}}
   </script>
+  <link href="assets/css/site-shared.css?v=audit-20261213" rel="stylesheet">
+  <script src="assets/js/site-navigation.js?v=audit-20261213" defer></script>
 </head>
 <body>
-  <header id="header" class="header d-flex align-items-center sticky-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
-      <a href="index.html" class="logo d-flex align-items-center me-auto"><div class="logo-text"><h1 class="sitename" style="margin:0; font-size:24px; font-weight:800; color:#000;">Digi<span style="color:#0AE5E9;">Trick</span></h1><small style="font-size:13px; color:#6c757d;">Consultancy Services</small></div></a>
-      <nav id="navmenu" class="navmenu"><ul><li><a href="index.html#hero">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="jobs.html" class="active">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blogs</a></li><li><a href="index.html#contact">Contact</a></li></ul><i class="mobile-nav-toggle d-xl-none bi bi-list"></i></nav>
+  <header id="header" class="site-header">
+    <div class="site-header-inner">
+      <a class="site-wordmark" href="index.html" aria-label="Digi Trick Consultancy, home">Digi <span>Trick</span><small>Consultancy Services</small></a>
+      <button class="site-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li>
+            <details class="site-training-menu">
+              <summary>Training</summary>
+              <div class="site-training-links">
+                <a href="corporate-training/index.html">Corporate &amp; College Training</a>
+                <a href="Training.html">Student Courses</a>
+              </div>
+            </details>
+          </li>
+          <li><a href="jobs.html" class="active" aria-current="page">Browse Jobs</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
@@ -103,9 +126,9 @@
       <div class="container">
         <div class="jobs-search-panel" data-aos="fade-up">
           <div class="row g-3 align-items-end">
-            <div class="col-lg-5"><label class="form-label fw-bold">Search role or skill</label><input id="jobSearch" class="form-control" type="search" placeholder="React, SEO, app developer, QA"></div>
-            <div class="col-lg-3"><label class="form-label fw-bold">Location</label><input id="jobLocation" class="form-control" type="search" placeholder="Lucknow, Remote"></div>
-            <div class="col-lg-3"><label class="form-label fw-bold">Category</label><select id="jobCategory" class="form-select"><option value="">All categories</option></select></div>
+            <div class="col-lg-5"><label class="form-label fw-bold">Search role or skill</label><input id="jobSearch" aria-label="Search by title or skill" class="form-control" type="search" placeholder="React, SEO, app developer, QA"></div>
+            <div class="col-lg-3"><label class="form-label fw-bold">Location</label><input id="jobLocation" aria-label="Location" class="form-control" type="search" placeholder="Lucknow, Remote"></div>
+            <div class="col-lg-3"><label class="form-label fw-bold">Category</label><select id="jobCategory" aria-label="Category" class="form-select"><option value="">All categories</option></select></div>
             <div class="col-lg-1 d-grid"><button id="resetJobs" class="btn btn-primary" type="button" aria-label="Reset filters"><i class="bi bi-arrow-clockwise"></i></button></div>
           </div>
           <div class="d-flex flex-wrap gap-2 mt-3" aria-label="Popular job searches">
@@ -151,23 +174,75 @@
     <section class="section jobs-cta">
       <div class="container text-center" data-aos="fade-up">
         <h2 class="text-white">Ready to start your career journey?</h2>
-        <p class="text-white-50 mb-4">Apply for an active opening or share your profile for future website, app, software and digital marketing roles.</p>
+        <p class="mb-4">Apply for an active opening or share your profile for future website, app, software and digital marketing roles.</p>
         <a class="btn btn-light btn-lg me-2" href="apply.html"><i class="bi bi-send me-2"></i>Apply Now</a>
         <a class="btn btn-outline-light btn-lg" href="jobs-admin.html"><i class="bi bi-shield-lock me-2"></i>Admin</a>
       </div>
     </section>
   </main>
 
-  <footer id="footer" class="footer dark-background">
-    <div class="container footer-top"><div class="row gy-4"><div class="col-lg-4 col-md-6 footer-about"><a href="index.html" class="logo d-flex align-items-center"><span class="sitename">Digi Trick Consultancy</span></a><p class="mt-2 text-white-50">Website, app, software, digital marketing, SEO, IT training and internship support from Lucknow for businesses across India.</p><div class="footer-contact pt-2"><p>B-49, Tej Kumar Plaza</p><p>Hazratganj, Lucknow. 226001</p><p><strong>Email:</strong> <span>Info@digitrick.in</span></p></div></div><div class="col-lg-2 col-md-3 footer-links"><h4>Useful Links</h4><ul><li><a href="index.html#hero">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blogs</a></li></ul></div><div class="col-lg-3 col-md-4 footer-links"><h4>Career Areas</h4><ul><li><a href="apply.html?job=frontend-developer-intern">Web Development</a></li><li><a href="apply.html?job=app-developer-intern">App Development</a></li><li><a href="apply.html?job=seo-digital-marketing-executive">Digital Marketing</a></li><li><a href="apply.html?job=qa-testing-intern">QA Testing</a></li></ul></div><div class="col-lg-3 col-md-12 footer-newsletter"><h4>Apply for Jobs</h4><p>Send your profile for internships, trainee roles and full-time digital positions.</p><a class="btn btn-primary" href="apply.html">Apply Now</a></div></div></div>
+  <footer id="footer" class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-grid">
+        <div class="site-footer-company">
+          <a class="site-footer-brand" href="index.html">Digi <span>Trick</span> Consultancy</a>
+          <p>A brand of Ashford Pvt. Ltd.</p>
+          <address>B-49, Tej Kumar Plaza, Hazratganj<br>Lucknow, Uttar Pradesh 226001</address>
+          <a href="mailto:Info@digitrick.in">Info@digitrick.in</a>
+          <div class="site-footer-social">
+            <a href="https://www.linkedin.com/company/digi-trick-consultancy" aria-label="Digi Trick on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/digitrickconsultancy/" aria-label="Digi Trick on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="https://x.com/Digi_Trick" aria-label="Digi Trick on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>IT Services</h2>
+          <ul>
+          <li><a href="webdevelopment.html">Website &amp; E-commerce</a></li>
+          <li><a href="webdevelopment.html#web-projects">Website Projects</a></li>
+          <li><a href="appdevelopment.html">App Development</a></li>
+          <li><a href="software-development.html">Software Development</a></li>
+          <li><a href="digital-marketing.html">Digital Marketing &amp; SEO</a></li>
+          <li><a href="service-details.html">IT Consulting &amp; Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Training &amp; Hiring</h2>
+          <ul>
+          <li><a href="corporate-training/index.html">Corporate &amp; College Training</a></li>
+          <li><a href="corporate-training/index.html#request-a-trainer">Request a Trainer</a></li>
+          <li><a href="Training.html">Student Courses</a></li>
+          <li><a href="Recruitment.html">Recruitment Services</a></li>
+          <li><a href="request-talent.html">Request Talent</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer-bottom">
+        <p>&copy; 2026 Ashford Pvt. Ltd. All rights reserved.</p>
+        <div>
+          <a href="privacypolicy.html">Privacy Policy</a>
+          <a href="termsofservice.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" aria-label="Back to top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
   <div id="preloader"></div>
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/js/jobs-data.js?v=20260915"></script>
-  <script src="assets/js/main.js?v=20260915"></script>
+  <script src="assets/js/jobs-data.js?v=audit-20261213"></script>
+  <script src="assets/js/main.js?v=audit-20261213"></script>
   <script>
     const searchInput = document.getElementById("jobSearch");
     const locationInput = document.getElementById("jobLocation");
@@ -175,6 +250,7 @@
     const jobsList = document.getElementById("jobsList");
     const jobsCount = document.getElementById("jobsCount");
     const jobs = window.DigiTrickJobs.getJobs().filter((job) => job.status !== "Closed");
+    const esc = window.DigiTrickJobs.escapeText;
 
     [...new Set(jobs.map((job) => job.category))].sort().forEach((category) => {
       const option = document.createElement("option");
@@ -194,12 +270,12 @@
         <div class="col-lg-6" data-aos="fade-up" data-aos-delay="${(index % 2) * 80}">
           <article class="job-card">
             <div class="d-flex justify-content-between gap-3 align-items-start">
-              <div><span class="jobs-kicker">${job.category}</span><h3 class="fw-bold mt-2">${job.title}</h3></div>
-              <span class="badge rounded-pill text-bg-light border">${job.status}</span>
+              <div><span class="jobs-kicker">${esc(job.category)}</span><h3 class="fw-bold mt-2">${esc(job.title)}</h3></div>
+              <span class="badge rounded-pill text-bg-light border">${esc(job.status)}</span>
             </div>
-            <div class="job-meta"><span><i class="bi bi-geo-alt"></i>${job.location}</span><span><i class="bi bi-briefcase"></i>${job.type}</span><span><i class="bi bi-laptop"></i>${job.mode}</span><span><i class="bi bi-clock"></i>${job.experience}</span></div>
-            <p class="text-muted">${job.summary}</p>
-            <div class="d-flex flex-wrap gap-2 mb-4">${job.skills.slice(0, 5).map((skill) => `<span class="job-skill">${skill}</span>`).join("")}</div>
+            <div class="job-meta"><span><i class="bi bi-geo-alt"></i>${esc(job.location)}</span><span><i class="bi bi-briefcase"></i>${esc(job.type)}</span><span><i class="bi bi-laptop"></i>${esc(job.mode)}</span><span><i class="bi bi-clock"></i>${esc(job.experience)}</span></div>
+            <p class="text-muted">${esc(job.summary)}</p>
+            <div class="d-flex flex-wrap gap-2 mb-4">${job.skills.slice(0, 5).map((skill) => `<span class="job-skill">${esc(skill)}</span>`).join("")}</div>
             <a class="btn btn-primary" href="apply.html?job=${encodeURIComponent(job.id)}"><i class="bi bi-send me-2"></i>Apply Now</a>
           </article>
         </div>
@@ -211,5 +287,10 @@
     document.getElementById("resetJobs").addEventListener("click", () => { searchInput.value = ""; locationInput.value = ""; categorySelect.value = ""; renderJobs(); });
     renderJobs();
   </script>
+  <nav class="site-contact-actions" aria-label="Quick contact">
+    <a class="site-contact-mobile" href="mailto:Info@digitrick.in">Email Us</a>
+    <a href="https://wa.me/919161236758" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="site-contact-mobile" href="index.html#contact">Get Quote</a>
+  </nav>
 </body>
 </html>

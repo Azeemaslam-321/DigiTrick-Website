@@ -9,7 +9,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <!-- Title Tag -->
-  <title>Digital Growth Blog | Web Development, SEO & IT Training | Digi Trick</title>
+  <title>Digital Growth Blog | Web Development, SEO & IT Training | Digi Trick Consultancy</title>
 
   <!-- Basic SEO -->
   <meta name="description" content="Read Digi Trick Consultancy blogs on website development, app development, software, SEO, digital marketing, IT training, internships and local business growth." />
@@ -56,406 +56,154 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css?v=20260713c" rel="stylesheet">
 
-  
+
+  <link href="assets/css/site-shared.css?v=audit-20261213" rel="stylesheet">
+  <script src="assets/js/site-navigation.js?v=audit-20261213" defer></script>
 </head>
 
 <body class="blog-page">
 
-  <header id="header" class="header d-flex align-items-center sticky-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
-
-      <a href="index.html" class="logo d-flex align-items-center me-auto">
-        <div class="logo-text">
-          <h1 class="sitename" style="margin:0; font-size:24px; font-weight:800; color:#000;">
-            Digi<span style="color:#0AE5E9;">Trick</span>
-          </h1>
-          <small style="font-size:13px; color:#6c757d;">Consultancy Services</small>
-        </div>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
+  <header id="header" class="site-header">
+    <div class="site-header-inner">
+      <a class="site-wordmark" href="index.html" aria-label="Digi Trick Consultancy, home">Digi <span>Trick</span><small>Consultancy Services</small></a>
+      <button class="site-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <ul>
-          <li><a href="index.html#hero">Home<br></a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li>
-          <li><a href="blog.html" class="active">Blogs</a></li>
+          <li>
+            <details class="site-training-menu">
+              <summary>Training</summary>
+              <div class="site-training-links">
+                <a href="corporate-training/index.html">Corporate &amp; College Training</a>
+                <a href="Training.html">Student Courses</a>
+              </div>
+            </details>
+          </li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="blog.html" class="active" aria-current="page">Blogs</a></li>
           <li><a href="index.html#contact">Contact</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
-
-      <a class="btn-getstarted" href="index.html#contact">Get Started</a>
-
     </div>
   </header>
 
-  <main class="main">
-
-    <!-- Page Title -->
-    <div class="page-title dark-background">
+  <main class="main site-editorial">
+    <section class="editorial-hero">
       <div class="container">
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li class="current">Blog</li>
-          </ol>
-        </nav>
-        <h1>Blog</h1>
+        <p class="editorial-kicker">Digi Trick Consultancy</p>
+        <h1>Insights for businesses and learning teams</h1>
+        <p>Practical guides on websites, local visibility and technical training.</p>
       </div>
-    </div><!-- End Page Title -->
-
-    <div class="container">
-      <div class="row">
-
-        <div class="col-lg-8">
-
-          <!-- Blog Posts Section -->
-          <section id="blog-posts" class="blog-posts section">
-
-            <div class="container">
-
-              <div class="row gy-4">
-
-                <div class="col-12">
-                  <article>
-
-                    <div class="post-img">
-                      <img src="assets/img/blog/blog-1.jpg" alt="" class="img-fluid">
-                    </div>
-
-                    <h2 class="title">
-                      <a href="blog-details.html">Dolorum optio tempore voluptas dignissimos cumque fuga qui quibusdam quia</a>
-                    </h2>
-
-                    <div class="meta-top">
-                      <ul>
-                        <li class="d-flex align-items-center"><i class="bi bi-person"></i> <a href="blog-details.html">John Doe</a></li>
-                        <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a href="blog-details.html"><time datetime="2022-01-01">Jan 1, 2022</time></a></li>
-                        <li class="d-flex align-items-center"><i class="bi bi-chat-dots"></i> <a href="blog-details.html">12 Comments</a></li>
-                      </ul>
-                    </div>
-
-                    <div class="content">
-                      <p>
-                        Similique neque nam consequuntur ad non maxime aliquam quas. Quibusdam animi praesentium. Aliquam et laboriosam eius aut nostrum quidem aliquid dicta.
-                        Et eveniet enim. Qui velit est ea dolorem doloremque deleniti aperiam unde soluta. Est cum et quod quos aut ut et sit sunt. Voluptate porro consequatur assumenda perferendis dolore.
-                      </p>
-
-                      <div class="read-more">
-                        <a href="blog-details.html">Read More</a>
-                      </div>
-                    </div>
-
-                  </article>
-                </div><!-- End post list item -->
-
-                <div class="col-12">
-
-                  <article>
-
-                    <div class="post-img">
-                      <img src="assets/img/blog/blog-2.jpg" alt="" class="img-fluid">
-                    </div>
-
-                    <h2 class="title">
-                      <a href="blog-details.html">Nisi magni odit consequatur autem nulla dolorem</a>
-                    </h2>
-
-                    <div class="meta-top">
-                      <ul>
-                        <li class="d-flex align-items-center"><i class="bi bi-person"></i> <a href="blog-details.html">John Doe</a></li>
-                        <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a href="blog-details.html"><time datetime="2022-01-01">Jan 1, 2022</time></a></li>
-                        <li class="d-flex align-items-center"><i class="bi bi-chat-dots"></i> <a href="blog-details.html">12 Comments</a></li>
-                      </ul>
-                    </div>
-
-                    <div class="content">
-                      <p>
-                        Incidunt voluptate sit temporibus aperiam. Quia vitae aut sint ullam quis illum voluptatum et. Quo libero rerum voluptatem pariatur nam.
-                        Ad impedit qui officiis est in non aliquid veniam laborum. Id ipsum qui aut. Sit aliquam et quia molestias laboriosam. Tempora nam odit omnis eum corrupti qui aliquid excepturi molestiae. Facilis et sint quos sed voluptas. Maxime sed tempore enim omnis non alias odio quos distinctio.
-                      </p>
-                      <div class="read-more">
-                        <a href="blog-details.html">Read More</a>
-                      </div>
-                    </div>
-
-                  </article>
-
-                </div><!-- End post list item -->
-
-                <div class="col-12">
-
-                  <article>
-
-                    <div class="post-img">
-                      <img src="assets/img/blog/blog-3.jpg" alt="" class="img-fluid">
-                    </div>
-
-                    <h2 class="title">
-                      <a href="blog-details.html">Possimus soluta ut id suscipit ea ut. In quo quia et soluta libero sit sint.</a>
-                    </h2>
-
-                    <div class="meta-top">
-                      <ul>
-                        <li class="d-flex align-items-center"><i class="bi bi-person"></i> <a href="blog-details.html">John Doe</a></li>
-                        <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a href="blog-details.html"><time datetime="2022-01-01">Jan 1, 2022</time></a></li>
-                        <li class="d-flex align-items-center"><i class="bi bi-chat-dots"></i> <a href="blog-details.html">12 Comments</a></li>
-                      </ul>
-                    </div>
-
-                    <div class="content">
-                      <p>
-                        Aut iste neque ut illum qui perspiciatis similique recusandae non. Fugit autem dolorem labore omnis et. Eum temporibus fugiat voluptate enim tenetur sunt omnis.
-                        Doloremque est saepe laborum aut. Ipsa cupiditate ex harum at recusandae nesciunt. Ut dolores velit.
-                      </p>
-                      <div class="read-more">
-                        <a href="blog-details.html">Read More</a>
-                      </div>
-                    </div>
-
-                  </article>
-
-                </div><!-- End post list item -->
-
-                <div class="col-12">
-
-                  <article>
-
-                    <div class="post-img">
-                      <img src="assets/img/blog/blog-4.jpg" alt="" class="img-fluid">
-                    </div>
-
-                    <h2 class="title">
-                      <a href="blog-details.html">Non rem rerum nam cum quo minus. Dolor distinctio deleniti explicabo eius exercitationem.</a>
-                    </h2>
-
-                    <div class="meta-top">
-                      <ul>
-                        <li class="d-flex align-items-center"><i class="bi bi-person"></i> <a href="blog-details.html">John Doe</a></li>
-                        <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a href="blog-details.html"><time datetime="2022-01-01">Jan 1, 2022</time></a></li>
-                        <li class="d-flex align-items-center"><i class="bi bi-chat-dots"></i> <a href="blog-details.html">12 Comments</a></li>
-                      </ul>
-                    </div>
-
-                    <div class="content">
-                      <p>
-                        Aspernatur rerum perferendis et sint. Voluptates cupiditate voluptas atque quae. Rem veritatis rerum enim et autem. Saepe atque cum eligendi eaque iste omnis a qui.
-                        Quia sed sunt. Ea asperiores expedita et et delectus voluptates rerum. Id saepe ut itaque quod qui voluptas nobis porro rerum. Quam quia nesciunt qui aut est non omnis. Inventore occaecati et quaerat magni itaque nam voluptas. Voluptatem ducimus sint id earum ut nesciunt sed corrupti nemo.
-                      </p>
-                      <div class="read-more">
-                        <a href="blog-details.html">Read More</a>
-                      </div>
-                    </div>
-
-                  </article>
-
-                </div><!-- End post list item -->
-
-              </div><!-- End blog posts list -->
-
-            </div>
-
-          </section><!-- /Blog Posts Section -->
-
-          <!-- Blog Pagination Section -->
-          <section id="blog-pagination" class="blog-pagination section">
-
-            <div class="container">
-              <div class="d-flex justify-content-center">
-                <ul>
-                  <li><a href="blog.html"><i class="bi bi-chevron-left"></i></a></li>
-                  <li><a href="blog.html">1</a></li>
-                  <li><a href="blog.html" class="active">2</a></li>
-                  <li><a href="blog.html">3</a></li>
-                  <li><a href="blog.html">4</a></li>
-                  <li>...</li>
-                  <li><a href="blog.html">10</a></li>
-                  <li><a href="blog.html"><i class="bi bi-chevron-right"></i></a></li>
-                </ul>
-              </div>
-            </div>
-
-          </section><!-- /Blog Pagination Section -->
-
+    </section>
+    <section class="editorial-index" aria-label="Latest guides">
+      <div class="container">
+        <div class="editorial-grid">
+          <article class="editorial-card">
+            <img src="assets/img/working-1.jpg" alt="A team collaborating at a shared workspace" width="800" height="600">
+            <div><p class="editorial-kicker">Web Development</p><h2><a href="#website-launch">What to check before launching a business website</a></h2>
+            <p>A launch checklist for pages, mobile usability, contact links, and search metadata.</p><a class="editorial-read" href="#website-launch" aria-label="Read: What to check before launching a business website">Read guide <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="editorial-card">
+            <img src="assets/img/working-2.jpg" alt="Colleagues discussing a project" width="800" height="600">
+            <div><p class="editorial-kicker">Digital Marketing</p><h2><a href="#local-seo">A practical local SEO checklist for Lucknow businesses</a></h2>
+            <p>Make your services, location and contact information easier for customers to find.</p><a class="editorial-read" href="#local-seo" aria-label="Read: A practical local SEO checklist for Lucknow businesses">Read guide <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="editorial-card">
+            <img src="assets/img/working-3.jpg" alt="People working together during a technical session" width="800" height="600">
+            <div><p class="editorial-kicker">Training</p><h2><a href="#technical-training">How to scope a technical training programme</a></h2>
+            <p>Define the audience, outcomes, lab setup and feedback before choosing a delivery format.</p><a class="editorial-read" href="#technical-training" aria-label="Read: How to scope a technical training programme">Read guide <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+          </article>
         </div>
-
-        <div class="col-lg-4 sidebar">
-
-          <div class="widgets-container">
-
-            <!-- Search Widget -->
-            <div class="search-widget widget-item">
-
-              <h3 class="widget-title">Search</h3>
-              <form action="#">
-                <input type="text">
-                <button type="submit" title="Search"><i class="bi bi-search"></i></button>
-              </form>
-
-            </div><!--/Search Widget -->
-
-            <!-- Categories Widget -->
-            <div class="categories-widget widget-item">
-
-              <h3 class="widget-title">Categories</h3>
-              <ul class="mt-3">
-                <li><a href="blog.html">General <span>(25)</span></a></li>
-                <li><a href="blog.html">Lifestyle <span>(12)</span></a></li>
-                <li><a href="blog.html">Travel <span>(5)</span></a></li>
-                <li><a href="blog.html">Design <span>(22)</span></a></li>
-                <li><a href="blog.html">Creative <span>(8)</span></a></li>
-                <li><a href="blog.html">Educaion <span>(14)</span></a></li>
-              </ul>
-
-            </div><!--/Categories Widget -->
-
-            <!-- Recent Posts Widget -->
-            <div class="recent-posts-widget widget-item">
-
-              <h3 class="widget-title">Recent Posts</h3>
-
-              <div class="post-item">
-                <img src="assets/img/blog/blog-recent-1.jpg" alt="" class="flex-shrink-0">
-                <div>
-                  <h4><a href="blog-details.html">Nihil blanditiis at in nihil autem</a></h4>
-                  <time datetime="2020-01-01">Jan 1, 2020</time>
-                </div>
-              </div><!-- End recent post item-->
-
-              <div class="post-item">
-                <img src="assets/img/blog/blog-recent-2.jpg" alt="" class="flex-shrink-0">
-                <div>
-                  <h4><a href="blog-details.html">Quidem autem et impedit</a></h4>
-                  <time datetime="2020-01-01">Jan 1, 2020</time>
-                </div>
-              </div><!-- End recent post item-->
-
-              <div class="post-item">
-                <img src="assets/img/blog/blog-recent-3.jpg" alt="" class="flex-shrink-0">
-                <div>
-                  <h4><a href="blog-details.html">Id quia et et ut maxime similique occaecati ut</a></h4>
-                  <time datetime="2020-01-01">Jan 1, 2020</time>
-                </div>
-              </div><!-- End recent post item-->
-
-              <div class="post-item">
-                <img src="assets/img/blog/blog-recent-4.jpg" alt="" class="flex-shrink-0">
-                <div>
-                  <h4><a href="blog-details.html">Laborum corporis quo dara net para</a></h4>
-                  <time datetime="2020-01-01">Jan 1, 2020</time>
-                </div>
-              </div><!-- End recent post item-->
-
-              <div class="post-item">
-                <img src="assets/img/blog/blog-recent-5.jpg" alt="" class="flex-shrink-0">
-                <div>
-                  <h4><a href="blog-details.html">Et dolores corrupti quae illo quod dolor</a></h4>
-                  <time datetime="2020-01-01">Jan 1, 2020</time>
-                </div>
-              </div><!-- End recent post item-->
-
-            </div><!--/Recent Posts Widget -->
-
-            <!-- Tags Widget -->
-            <div class="tags-widget widget-item">
-
-              <h3 class="widget-title">Tags</h3>
-              <ul>
-                <li><a href="blog.html">App</a></li>
-                <li><a href="blog.html">IT</a></li>
-                <li><a href="blog.html">Business</a></li>
-                <li><a href="blog.html">Mac</a></li>
-                <li><a href="blog.html">Design</a></li>
-                <li><a href="blog.html">Office</a></li>
-                <li><a href="blog.html">Creative</a></li>
-                <li><a href="blog.html">Studio</a></li>
-                <li><a href="blog.html">Smart</a></li>
-                <li><a href="blog.html">Tips</a></li>
-                <li><a href="blog.html">Marketing</a></li>
-              </ul>
-
-            </div><!--/Tags Widget -->
-
-          </div>
-
-        </div>
-
       </div>
+    </section>
+    <div class="container editorial-articles">
+      <article id="website-launch" aria-labelledby="website-launch-title">
+        <p class="editorial-kicker">Web Development</p>
+        <h2 id="website-launch-title">What to check before launching a business website</h2>
+        <h3>Test the customer journey</h3><p>On a phone, start on the home page, find a relevant service and follow its enquiry link. Check every required field, error message and confirmation. Confirm that someone on your team receives the enquiry and knows how to respond.</p>
+        <h3>Prepare the URLs people will share</h3><p>Give core pages descriptive titles and distinct descriptions. Choose one preferred URL for each page, verify redirects from replaced URLs and include the live canonical pages in your sitemap.</p>
+        <h3>Plan the handover</h3><p>Record who owns the domain, hosting, analytics and website accounts. Assign someone to check content and form delivery periodically after the launch.</p>
+        <a class="btn btn-outline-primary" href="webdevelopment.html">Website &amp; e-commerce services</a>
+      </article>
+      <article id="local-seo" aria-labelledby="local-seo-title">
+        <p class="editorial-kicker">Digital Marketing</p>
+        <h2 id="local-seo-title">A practical local SEO checklist for Lucknow businesses</h2>
+        <h3>Keep business information consistent</h3><p>Use the same real business name, operating address and contact details on your website and business listings. Review service categories, opening hours and enquiry links when something changes.</p>
+        <h3>Give each service a useful page</h3><p>Explain who it is for, what is included and what the customer should share before asking for a quote. Create location-specific content only when there is meaningful local information to add.</p>
+        <h3>Measure enquiries, not just impressions</h3><p>Compare which pages people land on with the enquiries you actually receive. Improve weak calls to action and clarify confusing service descriptions before publishing more pages.</p>
+        <a class="btn btn-outline-primary" href="digital-marketing-lucknow.html">Digital marketing and SEO in Lucknow</a>
+      </article>
+      <article id="technical-training" aria-labelledby="technical-training-title">
+        <p class="editorial-kicker">Training</p>
+        <h2 id="technical-training-title">How to scope a technical training programme</h2>
+        <h3>Start with a measurable outcome</h3><p>Describe what learners should be able to build, demonstrate or explain after the programme. Check their baseline skills so the trainer can avoid repeating familiar material or skipping prerequisites.</p>
+        <h3>Plan practical work</h3><p>Allow time for setup, guided exercises and independent practice. Decide who provides the accounts, lab environment and access permissions before the first session.</p>
+        <h3>Review the programme</h3><p>Use a short practical assessment or final project to see which learning objectives were met. Collect examples of blockers and use them to plan follow-up sessions.</p>
+        <a class="btn btn-outline-primary" href="corporate-training/index.html">Corporate and college training</a>
+      </article>
     </div>
-
   </main>
 
-  <footer id="footer" class="footer dark-background">
-
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center">
-            <span class="sitename">Digi Trick Consultancy</span>
-          </a>
-          <p class="mt-2 text-white-50" style="font-size: 0.9rem;">DigiTrick Consultancy is the flagship digital IT and training brand of Ashford Pvt. Ltd., delivering end-to-end software, digital growth, and technical training solutions across India.</p>
-          <div class="footer-contact pt-2">
-            <p>B-49, Tej Kumar Plaza</p>
-            <p>Hazratganj, Lucknow. 226001</p>
-            
-            <p><strong>Email:</strong> <span><a href="mailto:Info@digitrick.in">Info@digitrick.in</a></span></p>
-          </div>
-          <div class="social-links d-flex mt-4">
-            <a href="https://x.com/Digi_Trick"><i class="bi bi-twitter-x"></i></a>
-            <a href="https://www.instagram.com/digitrickconsultancy/"><i class="bi bi-instagram"></i></a>
-            <a href="https://www.linkedin.com/company/digi-trick-consultancy"><i class="bi bi-linkedin"></i></a>
+  <footer id="footer" class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-grid">
+        <div class="site-footer-company">
+          <a class="site-footer-brand" href="index.html">Digi <span>Trick</span> Consultancy</a>
+          <p>A brand of Ashford Pvt. Ltd.</p>
+          <address>B-49, Tej Kumar Plaza, Hazratganj<br>Lucknow, Uttar Pradesh 226001</address>
+          <a href="mailto:Info@digitrick.in">Info@digitrick.in</a>
+          <div class="site-footer-social">
+            <a href="https://www.linkedin.com/company/digi-trick-consultancy" aria-label="Digi Trick on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/digitrickconsultancy/" aria-label="Digi Trick on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="https://x.com/Digi_Trick" aria-label="Digi Trick on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
           </div>
         </div>
-
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Useful Links</h4>
+        <div>
+          <h2>Company</h2>
           <ul>
-            <li><a href="index.html#hero">Home</a></li>
-            <li><a href="about.html">About us</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li>
-            <li><a href="termsofservice.html">Terms of service</a></li>
-            <li><a href="privacypolicy.html">Privacy policy</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
           </ul>
         </div>
-
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Our Services</h4>
+        <div>
+          <h2>IT Services</h2>
           <ul>
-            <li><a href="webdevelopment.html">Web Development</a></li>
-            <li><a href="appdevelopment.html">App Development</a></li>
-            <li><a href="software-development.html">Software Development</a></li>
-            <li><a href="digital-marketing.html">Digital Marketing</a></li>
-            <li><a href="Training.html">IT Training</a></li>
+          <li><a href="webdevelopment.html">Website &amp; E-commerce</a></li>
+          <li><a href="webdevelopment.html#web-projects">Website Projects</a></li>
+          <li><a href="appdevelopment.html">App Development</a></li>
+          <li><a href="software-development.html">Software Development</a></li>
+          <li><a href="digital-marketing.html">Digital Marketing &amp; SEO</a></li>
+          <li><a href="service-details.html">IT Consulting &amp; Support</a></li>
           </ul>
         </div>
-
-        <div class="col-lg-4 col-md-12 footer-newsletter">
-          <h4>Our Newsletter</h4>
-          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
-          <form action="Newsletter.php" method="post" class="php-email-form">
-            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
-            <div class="loading">Loading</div>
-            <div class="error-message"></div>
-            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
-          </form>
+        <div>
+          <h2>Training &amp; Hiring</h2>
+          <ul>
+          <li><a href="corporate-training/index.html">Corporate &amp; College Training</a></li>
+          <li><a href="corporate-training/index.html#request-a-trainer">Request a Trainer</a></li>
+          <li><a href="Training.html">Student Courses</a></li>
+          <li><a href="Recruitment.html">Recruitment Services</a></li>
+          <li><a href="request-talent.html">Request Talent</a></li>
+          </ul>
         </div>
-
+      </div>
+      <div class="site-footer-bottom">
+        <p>&copy; 2026 Ashford Pvt. Ltd. All rights reserved.</p>
+        <div>
+          <a href="privacypolicy.html">Privacy Policy</a>
+          <a href="termsofservice.html">Terms of Service</a>
+        </div>
       </div>
     </div>
-
-    <div class="container copyright text-center mt-4">
-      <p>© 2026 Ashford Pvt. Ltd. All Rights Reserved. (Operating as DigiTrick Consultancy)</p>
-      <div class="credits">
-        Designed & Developed by <a href="https://digitrick.in/">Digi Trick Consultancy</a>
-      </div>
-    </div>
-
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" aria-label="Back to top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -468,8 +216,13 @@
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js?v=20260713"></script>
+  <script src="assets/js/main.js?v=audit-20261213"></script>
 
+  <nav class="site-contact-actions" aria-label="Quick contact">
+    <a class="site-contact-mobile" href="mailto:Info@digitrick.in">Email Us</a>
+    <a href="https://wa.me/919161236758" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="site-contact-mobile" href="index.html#contact">Get Quote</a>
+  </nav>
 </body>
 
 

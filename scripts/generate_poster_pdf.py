@@ -55,6 +55,8 @@ def card(c, x, y, w, h, title, body):
 
 def main():
     c = canvas.Canvas(str(PDF_PATH), pagesize=A4)
+    c.setTitle("Digi Trick Consultancy | Services Poster")
+    c.setAuthor("Digi Trick Consultancy")
 
     c.setFillColor(DARK)
     c.rect(0, 0, W, H, fill=1, stroke=0)
@@ -72,6 +74,7 @@ def main():
 
     logo = ROOT / "assets" / "img" / "Logo.jpg"
     if logo.exists():
+        c.setFillColor(WHITE)
         c.drawImage(str(logo), 18 * mm, H - 42 * mm, width=24 * mm, height=24 * mm, preserveAspectRatio=True, mask="auto")
 
     c.setFont("Helvetica-Bold", 20)
@@ -96,14 +99,14 @@ def main():
     c.setFillColor(CYAN)
     c.drawString(18 * mm, H - 112 * mm, "Professionally")
 
-    intro = "Website development, app development, software solutions, SEO, digital marketing, IT training and automation services for businesses, institutes, startups and professionals."
+    intro = "Business websites, e-commerce, apps, software, SEO, technical training and recruitment for businesses and institutions."
     draw_wrapped(c, intro, 18 * mm, H - 126 * mm, 122 * mm, size=11, leading=15, color=MUTED)
 
     c.setFillColor(colors.HexColor("#24393c"))
     c.roundRect(18 * mm, H - 164 * mm, 166 * mm, 20 * mm, 8, fill=1, stroke=0)
     c.setFont("Helvetica-Bold", 12)
     c.setFillColor(WHITE)
-    c.drawString(25 * mm, H - 153 * mm, "Website | App | Software | SEO | Training | Cloud | QA | Automation")
+    c.drawString(25 * mm, H - 153 * mm, "Web & E-commerce | App | Software | SEO | Training | Hiring")
     c.setFont("Helvetica", 8.5)
     c.setFillColor(MUTED)
     c.drawString(25 * mm, H - 159 * mm, "Complete digital growth support from planning to launch.")
@@ -119,7 +122,7 @@ def main():
     row2_y = start_y - ch - gap
     card(c, x1, row2_y, cw, ch, "SEO & Marketing", "Local SEO, blogs, landing pages, service content and lead flow.")
     card(c, x2, row2_y, cw, ch, "IT Training", "Practical training, internships and live project exposure.")
-    card(c, x3, row2_y, cw, ch, "Automation & QA", "Chatbots, enquiry handoff, workflow automation and launch testing.")
+    card(c, x3, row2_y, cw, ch, "Hiring & Trainers", "Technical recruitment and trainer deployment for teams.")
 
     c.setFillColor(CYAN_DARK)
     c.roundRect(18 * mm, 26 * mm, 166 * mm, 31 * mm, 8, fill=1, stroke=0)
@@ -133,7 +136,7 @@ def main():
 
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 7.5)
-    c.drawCentredString(W / 2, 12 * mm, "Digi Trick Consultancy - Website, App, Software Development, Digital Marketing, SEO, IT Training, Cloud, QA and Automation")
+    c.drawCentredString(W / 2, 12 * mm, "Digi Trick Consultancy - Web, App, Software, SEO, Training and Recruitment")
 
     c.showPage()
     c.save()

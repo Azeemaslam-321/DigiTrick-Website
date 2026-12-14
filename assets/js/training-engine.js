@@ -181,8 +181,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const alertBox = document.getElementById("regAlertBox");
 
-      if (!fullName || !phone || !email) {
-        showFormAlert(alertBox, "Please fill in all required fields (Name, Phone, and Email).", "danger");
+      if (!fullName || !email || !/^\+?[0-9 ()-]{10,18}$/.test(phone) || !/^\d{10,15}$/.test(phone.replace(/\D/g, ""))) {
+        showFormAlert(alertBox, "Enter your name, email, and a valid phone number with 10 to 15 digits.", "danger");
         return;
       }
 
@@ -191,19 +191,19 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      // Success feedback
-      showFormAlert(alertBox, `Thank you, ${fullName}! Your registration for "${selectedCourse}" has been submitted successfully. Our team will contact you shortly.`, "success");
-
-      // Redirect to WhatsApp with prefilled requirement message
-      const waMsg = encodeURIComponent(
+      const chat = new URL(regForm.action);
+      chat.searchParams.set("text",
         `Hello DigiTrick Team,\nI want to register for the 3-Month IT Training Programme.\n\n*Details:*\n- Name: ${fullName}\n- Phone: ${phone}\n- Email: ${email}\n- Course: ${selectedCourse}\n- Qualification: ${qualification}\n- Preferred Mode: ${mode}\n- Message: ${message}`
       );
-      
-      setTimeout(() => {
-        window.open(`https://wa.me/919198888000?text=${waMsg}`, '_blank');
-      }, 1200);
-
-      regForm.reset();
+      window.open(chat.href, "_blank", "noopener,noreferrer");
+      showFormAlert(alertBox, "Your message is ready. Press Send in WhatsApp to complete your enquiry.", "info");
+      const link = document.createElement("a");
+      link.className = "alert-link";
+      link.href = chat.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Open WhatsApp";
+      alertBox.querySelector(".alert").append(" ", link);
     });
   }
 

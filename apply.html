@@ -63,12 +63,34 @@
     .application-step span { width: 34px; height: 34px; flex: 0 0 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #0AE5E9; color: #fff; font-weight: 800; }
     @media (max-width: 575px) { .apply-card, .apply-summary-panel { padding: 22px; } .apply-hero { padding: 70px 0 56px; } .apply-hero h1 { font-size: 36px; } }
   </style>
+  <link href="assets/css/site-shared.css?v=audit-20261213" rel="stylesheet">
+  <script src="assets/js/site-navigation.js?v=audit-20261213" defer></script>
+  <meta property="og:site_name" content="Digi Trick Consultancy">
 </head>
 <body>
-  <header id="header" class="header d-flex align-items-center sticky-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
-      <a href="index.html" class="logo d-flex align-items-center me-auto"><div class="logo-text"><h1 class="sitename" style="margin:0; font-size:24px; font-weight:800; color:#000;">Digi<span style="color:#0AE5E9;">Trick</span></h1><small style="font-size:13px; color:#6c757d;">Consultancy Services</small></div></a>
-      <nav id="navmenu" class="navmenu"><ul><li><a href="index.html#hero">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="jobs.html" class="active">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blogs</a></li><li><a href="index.html#contact">Contact</a></li></ul><i class="mobile-nav-toggle d-xl-none bi bi-list"></i></nav>
+  <header id="header" class="site-header">
+    <div class="site-header-inner">
+      <a class="site-wordmark" href="index.html" aria-label="Digi Trick Consultancy, home">Digi <span>Trick</span><small>Consultancy Services</small></a>
+      <button class="site-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li>
+            <details class="site-training-menu">
+              <summary>Training</summary>
+              <div class="site-training-links">
+                <a href="corporate-training/index.html">Corporate &amp; College Training</a>
+                <a href="Training.html">Student Courses</a>
+              </div>
+            </details>
+          </li>
+          <li><a href="jobs.html" class="active">Browse Jobs</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
@@ -106,27 +128,27 @@
         <div class="row gy-4">
           <div class="col-lg-8" data-aos="fade-up">
             <div class="apply-card">
-              <div id="applicationSuccess" class="apply-success mb-4"><i class="bi bi-check-circle me-2"></i>Application submitted successfully. Your details are saved in the Jobs Admin dashboard.</div>
+              <div id="applicationSuccess" class="apply-success mb-4" role="status" tabindex="-1"><i class="bi bi-check-circle me-2" aria-hidden="true"></i>Demo application saved in this browser. It was not sent to the hiring team.</div>
               <form id="applicationForm">
                 <div class="row g-3">
-                  <div class="col-12"><div id="applicationError" class="form-error-box"><i class="bi bi-exclamation-triangle me-2"></i><span></span></div></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Full Name *</label><input class="form-control" name="name" required minlength="3" maxlength="80" autocomplete="name" placeholder="John Doe"><div class="invalid-feedback">Please enter your full name.</div></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Email *</label><input class="form-control" type="email" name="email" required autocomplete="email" placeholder="john@example.com"><div class="invalid-feedback">Please enter a valid email address.</div></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Phone Number *</label><input class="form-control" name="phone" required inputmode="tel" autocomplete="tel" pattern="^[0-9+\-\s()]{10,18}$" placeholder="+91 9876543210"><div class="invalid-feedback">Please enter a valid phone number.</div></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Current Location *</label><input class="form-control" name="currentLocation" required minlength="2" maxlength="80" placeholder="Lucknow, Uttar Pradesh"><div class="invalid-feedback">Please enter your current location.</div></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Total Experience (years) *</label><input class="form-control" type="number" name="totalExperience" required min="0" max="40" step="0.5" placeholder="0"><div class="invalid-feedback">Experience must be between 0 and 40 years.</div></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Applying For *</label><select id="jobSelect" class="form-select" name="jobTitle" required></select><div class="invalid-feedback">Please select a role.</div></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Current Company</label><input class="form-control" name="currentCompany" maxlength="90" placeholder="Company name"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Qualification</label><input class="form-control" name="qualification" maxlength="90" placeholder="B.Tech, BCA, MBA, Diploma"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Current CTC (Annual, INR)</label><input class="form-control" type="number" name="currentCtc" min="0" max="100000000" step="1000" placeholder="800000"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Expected CTC (Annual, INR)</label><input class="form-control" type="number" name="expectedCtc" min="0" max="100000000" step="1000" placeholder="1200000"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Notice Period</label><select class="form-select" name="noticePeriod"><option value="">Select notice period</option><option>Immediate</option><option>15 days</option><option>30 days</option><option>45 days</option><option>60 days</option><option>90 days</option><option>Serving notice period</option></select></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Portfolio / LinkedIn / GitHub</label><input class="form-control" type="url" name="portfolio" placeholder="https://"></div>
-                  <div class="col-12"><label class="form-label fw-bold">Resume Upload</label><div class="resume-upload-box"><input class="form-control" type="file" id="resumeFile" name="resumeFile" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><div class="field-hint">Upload PDF/DOC/DOCX, max 2 MB. For production email delivery, backend storage can be connected.</div></div></div>
-                  <div class="col-12"><label class="form-label fw-bold">Resume URL</label><input class="form-control" type="url" name="resume" placeholder="Or paste Google Drive / portfolio resume link"></div>
-                  <div class="col-12"><label class="form-label fw-bold">Key Skills *</label><div class="skills-input-row"><input class="form-control" id="skillInput" type="text" placeholder="Type a skill and press Add"><button class="btn btn-outline-primary" id="addSkill" type="button">Add</button></div><input type="hidden" name="skills" id="skillsValue" required><div id="skillsList" class="skills-list"></div><div class="field-hint">Add at least one skill, for example HTML, React, SEO, Figma, QA.</div></div>
-                  <div class="col-12"><label class="form-label fw-bold">Why should we consider you?</label><textarea class="form-control" name="message" maxlength="1200" placeholder="Write your skills, project work, availability and career goal."></textarea></div>
-                  <div class="col-12"><div class="secure-note"><i class="bi bi-shield-check"></i><div><strong>Your information is secure with Digi Trick Consultancy.</strong><br><span>It will be used for recruitment review and shortlisting only.</span></div></div></div>
+                  <div class="col-12"><div id="applicationError" class="form-error-box" role="alert" tabindex="-1"><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i><span></span></div></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-name">Full Name *</label><input class="form-control" name="name" required minlength="3" maxlength="80" autocomplete="name" placeholder="John Doe" id="applicationForm-name"><div class="invalid-feedback">Please enter your full name.</div></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-email">Email *</label><input class="form-control" type="email" name="email" required autocomplete="email" placeholder="john@example.com" id="applicationForm-email"><div class="invalid-feedback">Please enter a valid email address.</div></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-phone">Phone Number *</label><input class="form-control" name="phone" required inputmode="tel" autocomplete="tel" pattern="^[0-9+\-\s()]{10,18}$" placeholder="+91 9876543210" id="applicationForm-phone"><div class="invalid-feedback">Please enter a valid phone number.</div></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-currentLocation">Current Location *</label><input class="form-control" name="currentLocation" required minlength="2" maxlength="80" placeholder="Lucknow, Uttar Pradesh" id="applicationForm-currentLocation"><div class="invalid-feedback">Please enter your current location.</div></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-totalExperience">Total Experience (years) *</label><input class="form-control" type="number" name="totalExperience" required min="0" max="40" step="0.5" placeholder="0" id="applicationForm-totalExperience"><div class="invalid-feedback">Experience must be between 0 and 40 years.</div></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="jobSelect">Applying For *</label><select id="jobSelect" class="form-select" name="jobTitle" required></select><div class="invalid-feedback">Please select a role.</div></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-currentCompany">Current Company</label><input class="form-control" name="currentCompany" maxlength="90" placeholder="Company name" id="applicationForm-currentCompany"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-qualification">Qualification</label><input class="form-control" name="qualification" maxlength="90" placeholder="B.Tech, BCA, MBA, Diploma" id="applicationForm-qualification"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-currentCtc">Current CTC (Annual, INR)</label><input class="form-control" type="number" name="currentCtc" min="0" max="100000000" step="1000" placeholder="800000" id="applicationForm-currentCtc"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-expectedCtc">Expected CTC (Annual, INR)</label><input class="form-control" type="number" name="expectedCtc" min="0" max="100000000" step="1000" placeholder="1200000" id="applicationForm-expectedCtc"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-noticePeriod">Notice Period</label><select class="form-select" name="noticePeriod" id="applicationForm-noticePeriod"><option value="">Select notice period</option><option>Immediate</option><option>15 days</option><option>30 days</option><option>45 days</option><option>60 days</option><option>90 days</option><option>Serving notice period</option></select></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="applicationForm-portfolio">Portfolio / LinkedIn / GitHub</label><input class="form-control" type="url" name="portfolio" placeholder="https://" id="applicationForm-portfolio"></div>
+                  <div class="col-12"><label class="form-label fw-bold" for="resumeFile">Resume Upload</label><div class="resume-upload-box"><input class="form-control" type="file" id="resumeFile" name="resumeFile" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><div class="field-hint">Upload PDF/DOC/DOCX, max 2 MB. For production email delivery, backend storage can be connected.</div></div></div>
+                  <div class="col-12"><label class="form-label fw-bold" for="applicationForm-resume">Resume URL</label><input class="form-control" type="url" name="resume" placeholder="Or paste Google Drive / portfolio resume link" id="applicationForm-resume"></div>
+                  <div class="col-12"><label class="form-label fw-bold" for="skillInput">Key Skills *</label><div class="skills-input-row"><input class="form-control" id="skillInput" type="text" placeholder="Type a skill and press Add"><button class="btn btn-outline-primary" id="addSkill" type="button">Add</button></div><input type="hidden" name="skills" id="skillsValue" required><div id="skillsList" class="skills-list"></div><div class="field-hint">Add at least one skill, for example HTML, React, SEO, Figma, QA.</div></div>
+                  <div class="col-12"><label class="form-label fw-bold" for="applicationForm-message">Why should we consider you?</label><textarea class="form-control" name="message" maxlength="1200" placeholder="Write your skills, project work, availability and career goal." id="applicationForm-message"></textarea></div>
+                  <div class="col-12"><div class="secure-note"><i class="bi bi-info-circle" aria-hidden="true"></i><div><strong>Browser-only demo</strong><br><span>Use sample information only. This form does not send applications or resumes to the hiring team.</span></div></div></div>
                   <div class="col-12 d-flex flex-wrap gap-3 align-items-center"><button class="btn btn-primary btn-lg" type="submit"><i class="bi bi-send me-2"></i>Submit Application</button><a class="btn btn-outline-primary btn-lg" href="jobs.html"><i class="bi bi-arrow-left me-2"></i>Back to Jobs</a></div>
                 </div>
               </form>
@@ -146,16 +168,68 @@
     </section>
   </main>
 
-  <footer id="footer" class="footer dark-background">
-    <div class="container footer-top"><div class="row gy-4"><div class="col-lg-4 col-md-6 footer-about"><a href="index.html" class="logo d-flex align-items-center"><span class="sitename">Digi Trick Consultancy</span></a><p class="mt-2 text-white-50">Website, app, software, digital marketing, SEO, IT training and internship support from Lucknow for businesses across India.</p><div class="footer-contact pt-2"><p>B-49, Tej Kumar Plaza</p><p>Hazratganj, Lucknow. 226001</p><p><strong>Email:</strong> <span>Info@digitrick.in</span></p></div></div><div class="col-lg-2 col-md-3 footer-links"><h4>Useful Links</h4><ul><li><a href="index.html#hero">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blogs</a></li></ul></div><div class="col-lg-3 col-md-4 footer-links"><h4>Career Areas</h4><ul><li><a href="apply.html?job=frontend-developer-intern">Web Development</a></li><li><a href="apply.html?job=app-developer-intern">App Development</a></li><li><a href="apply.html?job=seo-digital-marketing-executive">Digital Marketing</a></li><li><a href="apply.html?job=qa-testing-intern">QA Testing</a></li></ul></div><div class="col-lg-3 col-md-12 footer-newsletter"><h4>Browse Openings</h4><p>Check active job and internship opportunities.</p><a class="btn btn-primary" href="jobs.html">Browse Jobs</a></div></div></div>
+  <footer id="footer" class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-grid">
+        <div class="site-footer-company">
+          <a class="site-footer-brand" href="index.html">Digi <span>Trick</span> Consultancy</a>
+          <p>A brand of Ashford Pvt. Ltd.</p>
+          <address>B-49, Tej Kumar Plaza, Hazratganj<br>Lucknow, Uttar Pradesh 226001</address>
+          <a href="mailto:Info@digitrick.in">Info@digitrick.in</a>
+          <div class="site-footer-social">
+            <a href="https://www.linkedin.com/company/digi-trick-consultancy" aria-label="Digi Trick on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/digitrickconsultancy/" aria-label="Digi Trick on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="https://x.com/Digi_Trick" aria-label="Digi Trick on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>IT Services</h2>
+          <ul>
+          <li><a href="webdevelopment.html">Website &amp; E-commerce</a></li>
+          <li><a href="webdevelopment.html#web-projects">Website Projects</a></li>
+          <li><a href="appdevelopment.html">App Development</a></li>
+          <li><a href="software-development.html">Software Development</a></li>
+          <li><a href="digital-marketing.html">Digital Marketing &amp; SEO</a></li>
+          <li><a href="service-details.html">IT Consulting &amp; Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Training &amp; Hiring</h2>
+          <ul>
+          <li><a href="corporate-training/index.html">Corporate &amp; College Training</a></li>
+          <li><a href="corporate-training/index.html#request-a-trainer">Request a Trainer</a></li>
+          <li><a href="Training.html">Student Courses</a></li>
+          <li><a href="Recruitment.html">Recruitment Services</a></li>
+          <li><a href="request-talent.html">Request Talent</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer-bottom">
+        <p>&copy; 2026 Ashford Pvt. Ltd. All rights reserved.</p>
+        <div>
+          <a href="privacypolicy.html">Privacy Policy</a>
+          <a href="termsofservice.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" aria-label="Back to top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
   <div id="preloader"></div>
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/js/jobs-data.js?v=20260915"></script>
-  <script src="assets/js/main.js?v=20260915"></script>
+  <script src="assets/js/jobs-data.js?v=audit-20261213"></script>
+  <script src="assets/js/main.js?v=audit-20261213"></script>
   <script>
     const jobs = window.DigiTrickJobs.getJobs().filter((job) => job.status !== "Closed");
     const jobSelect = document.getElementById("jobSelect");
@@ -182,7 +256,7 @@
     function showError(message) {
       errorBox.querySelector("span").textContent = message;
       errorBox.style.display = "block";
-      errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      errorBox.focus();
     }
 
     function clearError() {
@@ -192,7 +266,17 @@
 
     function renderSkills() {
       skillsValue.value = skills.join(", ");
-      skillsList.innerHTML = skills.map((skill) => `<span class="skill-chip">${skill}<button type="button" aria-label="Remove ${skill}" data-skill="${skill}">x</button></span>`).join("");
+      skillsList.replaceChildren(...skills.map((skill) => {
+        const chip = document.createElement("span");
+        chip.className = "skill-chip";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", "Remove " + skill);
+        button.dataset.skill = skill;
+        button.textContent = "×";
+        chip.append(skill, button);
+        return chip;
+      }));
     }
 
     function addSkill() {
@@ -228,32 +312,36 @@
       if (!file) return true;
       const allowedTypes = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
       const allowedExtensions = /\.(pdf|doc|docx)$/i;
-      if (!allowedTypes.includes(file.type) && !allowedExtensions.test(file.name)) {
+      if (!allowedExtensions.test(file.name) || (file.type && !allowedTypes.includes(file.type))) {
         showError("Resume file must be PDF, DOC or DOCX format.");
         return false;
       }
-      if (file.size > 2 * 1024 * 1024) {
-        showError("Resume file must be 2 MB or smaller for this static form.");
+      if (!file.size || file.size > 2 * 1024 * 1024) {
+        showError("Choose a nonempty resume file no larger than 2 MB.");
         return false;
       }
       return true;
     }
 
     function readResumeFile(file) {
-      return new Promise((resolve) => {
+      return new Promise((resolve, reject) => {
         if (!file) {
           resolve({});
           return;
         }
         const reader = new FileReader();
         reader.onload = () => resolve({ resumeFileName: file.name, resumeFileType: file.type, resumeFileSize: file.size, resumeFileData: reader.result });
-        reader.onerror = () => resolve({ resumeFileName: file.name, resumeFileType: file.type, resumeFileSize: file.size });
+        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      const success = document.getElementById("applicationSuccess");
+      const submit = form.querySelector('button[type="submit"]');
+      if (submit.disabled) return;
+      success.style.display = "none";
       clearError();
       form.classList.add("was-validated");
 
@@ -270,15 +358,35 @@
 
       const data = Object.fromEntries(new FormData(form).entries());
       delete data.resumeFile;
-      const resumeData = await readResumeFile(file);
-      window.DigiTrickJobs.saveApplication({ ...data, skills: skills.slice(), ...resumeData });
-      document.getElementById("applicationSuccess").style.display = "block";
-      form.reset();
-      form.classList.remove("was-validated");
-      skills = [];
-      renderSkills();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!/^\d{10,15}$/.test(data.phone.replace(/\D/g, ""))) {
+        showError("Enter a phone number with 10 to 15 digits.");
+        return;
+      }
+      if ([data.resume, data.portfolio].some((url) => url && !/^https?:\/\//i.test(url))) {
+        showError("Portfolio and resume links must start with https:// or http://.");
+        return;
+      }
+      submit.disabled = true;
+      try {
+        const resumeData = await readResumeFile(file);
+        window.DigiTrickJobs.saveApplication({ ...data, skills: skills.slice(), ...resumeData });
+        success.style.display = "block";
+        success.focus();
+        form.reset();
+        form.classList.remove("was-validated");
+        skills = [];
+        renderSkills();
+      } catch {
+        showError("The application could not be saved in this browser. Your entries are still here.");
+      } finally {
+        submit.disabled = false;
+      }
     });
   </script>
+  <nav class="site-contact-actions" aria-label="Quick contact">
+    <a class="site-contact-mobile" href="mailto:Info@digitrick.in">Email Us</a>
+    <a href="https://wa.me/919161236758" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="site-contact-mobile" href="index.html#contact">Get Quote</a>
+  </nav>
 </body>
 </html>

@@ -55,12 +55,33 @@
     .admin-full-response pre { white-space: pre-wrap; word-break: break-word; margin: 12px 0 0; color: #334155; font-size: 13px; }
     @media (max-width: 767px) { .admin-response-grid { grid-template-columns: 1fr; } }
   </style>
+  <link href="assets/css/site-shared.css?v=audit-20261213" rel="stylesheet">
+  <script src="assets/js/site-navigation.js?v=audit-20261213" defer></script>
 </head>
 <body>
-  <header id="header" class="header d-flex align-items-center sticky-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
-      <a href="index.html" class="logo d-flex align-items-center me-auto"><div class="logo-text"><h1 class="sitename" style="margin:0; font-size:24px; font-weight:800; color:#000;">Digi<span style="color:#0AE5E9;">Trick</span></h1><small style="font-size:13px; color:#6c757d;">Consultancy Services</small></div></a>
-      <nav id="navmenu" class="navmenu"><ul><li><a href="index.html#hero">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="jobs.html" class="active">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blogs</a></li><li><a href="index.html#contact">Contact</a></li></ul><i class="mobile-nav-toggle d-xl-none bi bi-list"></i></nav>
+  <header id="header" class="site-header">
+    <div class="site-header-inner">
+      <a class="site-wordmark" href="index.html" aria-label="Digi Trick Consultancy, home">Digi <span>Trick</span><small>Consultancy Services</small></a>
+      <button class="site-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li>
+            <details class="site-training-menu">
+              <summary>Training</summary>
+              <div class="site-training-links">
+                <a href="corporate-training/index.html">Corporate &amp; College Training</a>
+                <a href="Training.html">Student Courses</a>
+              </div>
+            </details>
+          </li>
+          <li><a href="jobs.html" class="active">Browse Jobs</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
@@ -70,10 +91,10 @@
         <div class="icon"><i class="bi bi-shield-lock"></i></div>
         <h1>Admin Login</h1>
         <p class="text-muted mb-4">Demo access for managing jobs and reviewing candidate applications.</p>
-        <div id="adminLoginError" class="admin-login-error mb-3">Invalid admin ID or password.</div>
-        <div class="mb-3"><label class="form-label fw-bold">Admin ID</label><input class="form-control" id="adminUser" autocomplete="username" required placeholder="Enter admin ID"></div>
-        <div class="mb-3"><label class="form-label fw-bold">Password</label><input class="form-control" id="adminPass" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
-        <div class="admin-login-help mb-3"><i class="bi bi-shield-check me-2"></i>Private admin access only.</div>
+        <div id="adminLoginError" class="admin-login-error mb-3" role="alert">Invalid admin ID or password.</div>
+        <div class="mb-3"><label class="form-label fw-bold" for="adminUser">Admin ID</label><input class="form-control" id="adminUser" autocomplete="username" required placeholder="Enter admin ID"></div>
+        <div class="mb-3"><label class="form-label fw-bold" for="adminPass">Password</label><input class="form-control" id="adminPass" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
+        <div class="admin-login-help mb-3"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Browser-only demo. Do not use real applicant data.</div>
         <button class="btn btn-primary btn-lg w-100" type="submit"><i class="bi bi-box-arrow-in-right me-2"></i>Login to Dashboard</button>
       </form>
     </div>
@@ -117,18 +138,18 @@
               <form id="jobForm">
                 <input type="hidden" name="id">
                 <div class="row g-3">
-                  <div class="col-12"><label class="form-label fw-bold">Job Title</label><input class="form-control" name="title" required placeholder="Frontend Developer Intern"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Category</label><input class="form-control" name="category" required placeholder="Web Development"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Type</label><input class="form-control" name="type" placeholder="Internship / Full Time"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Mode</label><input class="form-control" name="mode" placeholder="On-site / Hybrid"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Location</label><input class="form-control" name="location" placeholder="Lucknow"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Experience</label><input class="form-control" name="experience" placeholder="Fresher to 1 year"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Salary</label><input class="form-control" name="salary" placeholder="As per interview"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Deadline</label><input class="form-control" name="deadline" placeholder="Open"></div>
-                  <div class="col-md-6"><label class="form-label fw-bold">Status</label><select class="form-select" name="status"><option>Open</option><option>Closed</option></select></div>
-                  <div class="col-12"><label class="form-label fw-bold">Short Description</label><textarea class="form-control" name="summary" required></textarea></div>
-                  <div class="col-12"><label class="form-label fw-bold">Responsibilities</label><textarea class="form-control" name="responsibilities" placeholder="One responsibility per line"></textarea></div>
-                  <div class="col-12"><label class="form-label fw-bold">Skills</label><input class="form-control" name="skills" placeholder="HTML, CSS, JavaScript"></div>
+                  <div class="col-12"><label class="form-label fw-bold" for="jobForm-title">Job Title</label><input class="form-control" name="title" required placeholder="Frontend Developer Intern" id="jobForm-title"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="jobForm-category">Category</label><input class="form-control" name="category" required placeholder="Web Development" id="jobForm-category"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="jobForm-type">Type</label><input class="form-control" name="type" placeholder="Internship / Full Time" id="jobForm-type"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="jobForm-mode">Mode</label><input class="form-control" name="mode" placeholder="On-site / Hybrid" id="jobForm-mode"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="jobForm-location">Location</label><input class="form-control" name="location" placeholder="Lucknow" id="jobForm-location"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="jobForm-experience">Experience</label><input class="form-control" name="experience" placeholder="Fresher to 1 year" id="jobForm-experience"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="jobForm-salary">Salary</label><input class="form-control" name="salary" placeholder="As per interview" id="jobForm-salary"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="jobForm-deadline">Deadline</label><input class="form-control" name="deadline" placeholder="Open" id="jobForm-deadline"></div>
+                  <div class="col-md-6"><label class="form-label fw-bold" for="jobForm-status">Status</label><select class="form-select" name="status" id="jobForm-status"><option>Open</option><option>Closed</option></select></div>
+                  <div class="col-12"><label class="form-label fw-bold" for="jobForm-summary">Short Description</label><textarea class="form-control" name="summary" required id="jobForm-summary"></textarea></div>
+                  <div class="col-12"><label class="form-label fw-bold" for="jobForm-responsibilities">Responsibilities</label><textarea class="form-control" name="responsibilities" placeholder="One responsibility per line" id="jobForm-responsibilities"></textarea></div>
+                  <div class="col-12"><label class="form-label fw-bold" for="jobForm-skills">Skills</label><input class="form-control" name="skills" placeholder="HTML, CSS, JavaScript" id="jobForm-skills"></div>
                   <div class="col-12 d-flex flex-wrap gap-2"><button class="btn btn-primary" type="submit"><i class="bi bi-save me-2"></i>Save Job</button><button class="btn btn-outline-primary" type="button" id="resetForm"><i class="bi bi-x-circle me-2"></i>Clear</button><button class="btn btn-outline-primary" type="button" id="restoreJobs"><i class="bi bi-arrow-counterclockwise me-2"></i>Restore Default</button></div>
                 </div>
               </form>
@@ -152,14 +173,68 @@
     </section>
   </main>
 
-  <footer id="footer" class="footer dark-background admin-protected"><div class="container footer-top"><div class="row gy-4"><div class="col-lg-4 col-md-6 footer-about"><a href="index.html" class="logo d-flex align-items-center"><span class="sitename">Digi Trick Consultancy</span></a><p class="mt-2 text-white-50">Careers admin for website jobs and internship listings.</p><div class="footer-contact pt-2"><p>B-49, Tej Kumar Plaza</p><p>Hazratganj, Lucknow. 226001</p><p><strong>Email:</strong> <span>Info@digitrick.in</span></p></div></div><div class="col-lg-2 col-md-3 footer-links"><h4>Useful Links</h4><ul><li><a href="index.html#hero">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blogs</a></li></ul></div><div class="col-lg-3 col-md-4 footer-links"><h4>Admin Actions</h4><ul><li><a href="#jobForm">Add Job</a></li><li><a href="#adminJobs">Manage Jobs</a></li><li><a href="#applicationsList">View Applications</a></li></ul></div><div class="col-lg-3 col-md-12 footer-newsletter"><h4>Public Page</h4><p>Check how candidates will see open roles.</p><a class="btn btn-primary" href="jobs.html">Browse Jobs</a></div></div></div></footer>
+  <footer id="footer" class="site-footer admin-protected">
+    <div class="site-footer-inner">
+      <div class="site-footer-grid">
+        <div class="site-footer-company">
+          <a class="site-footer-brand" href="index.html">Digi <span>Trick</span> Consultancy</a>
+          <p>A brand of Ashford Pvt. Ltd.</p>
+          <address>B-49, Tej Kumar Plaza, Hazratganj<br>Lucknow, Uttar Pradesh 226001</address>
+          <a href="mailto:Info@digitrick.in">Info@digitrick.in</a>
+          <div class="site-footer-social">
+            <a href="https://www.linkedin.com/company/digi-trick-consultancy" aria-label="Digi Trick on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/digitrickconsultancy/" aria-label="Digi Trick on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="https://x.com/Digi_Trick" aria-label="Digi Trick on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>IT Services</h2>
+          <ul>
+          <li><a href="webdevelopment.html">Website &amp; E-commerce</a></li>
+          <li><a href="webdevelopment.html#web-projects">Website Projects</a></li>
+          <li><a href="appdevelopment.html">App Development</a></li>
+          <li><a href="software-development.html">Software Development</a></li>
+          <li><a href="digital-marketing.html">Digital Marketing &amp; SEO</a></li>
+          <li><a href="service-details.html">IT Consulting &amp; Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Training &amp; Hiring</h2>
+          <ul>
+          <li><a href="corporate-training/index.html">Corporate &amp; College Training</a></li>
+          <li><a href="corporate-training/index.html#request-a-trainer">Request a Trainer</a></li>
+          <li><a href="Training.html">Student Courses</a></li>
+          <li><a href="Recruitment.html">Recruitment Services</a></li>
+          <li><a href="request-talent.html">Request Talent</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer-bottom">
+        <p>&copy; 2026 Ashford Pvt. Ltd. All rights reserved.</p>
+        <div>
+          <a href="privacypolicy.html">Privacy Policy</a>
+          <a href="termsofservice.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" aria-label="Back to top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
   <div id="preloader"></div>
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/js/jobs-data.js?v=20260915"></script>
-  <script src="assets/js/main.js?v=20260915"></script>
+  <script src="assets/js/jobs-data.js?v=audit-20261213"></script>
+  <script src="assets/js/main.js?v=audit-20261213"></script>
   <script>
     const form = document.getElementById("jobForm");
     const formTitle = document.getElementById("formTitle");
@@ -198,15 +273,15 @@
       adminJobs.innerHTML = jobs.map((job) => `
         <div class="admin-list-item">
           <div class="d-flex flex-wrap justify-content-between gap-3">
-            <div><h3 class="h5 fw-bold mb-2">${job.title}</h3><div class="d-flex flex-wrap gap-2 mb-2"><span class="admin-pill">${job.category}</span><span class="admin-pill">${job.location}</span><span class="admin-pill">${job.type}</span><span class="admin-pill">${job.status}</span></div><p class="text-muted mb-0">${job.summary}</p></div>
-            <div class="d-flex gap-2 align-items-start"><button class="btn btn-outline-primary btn-sm" data-edit="${job.id}" type="button"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-primary btn-sm" data-delete="${job.id}" type="button"><i class="bi bi-trash3"></i></button></div>
+            <div><h3 class="h5 fw-bold mb-2">${escapeHtml(job.title)}</h3><div class="d-flex flex-wrap gap-2 mb-2"><span class="admin-pill">${escapeHtml(job.category)}</span><span class="admin-pill">${escapeHtml(job.location)}</span><span class="admin-pill">${escapeHtml(job.type)}</span><span class="admin-pill">${escapeHtml(job.status)}</span></div><p class="text-muted mb-0">${escapeHtml(job.summary)}</p></div>
+            <div class="d-flex gap-2 align-items-start"><button class="btn btn-outline-primary btn-sm" data-edit="${escapeHtml(job.id)}" type="button" aria-label="Edit ${escapeHtml(job.title)}"><i class="bi bi-pencil" aria-hidden="true"></i></button><button class="btn btn-outline-primary btn-sm" data-delete="${escapeHtml(job.id)}" type="button" aria-label="Delete ${escapeHtml(job.title)}"><i class="bi bi-trash3" aria-hidden="true"></i></button></div>
           </div>
         </div>
       `).join("");
     }
 
     function escapeHtml(value) {
-      return String(value ?? "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", "\"": "&quot;" }[char]));
+      return window.DigiTrickJobs.escapeText(value);
     }
 
     function displayValue(value, fallback = "Not shared") {
@@ -225,8 +300,8 @@
         const skillText = displayValue(app.skills);
         const submittedAt = app.submittedAt ? new Date(app.submittedAt).toLocaleString() : "Not available";
         const safeJson = JSON.stringify({ ...app, resumeFileData: app.resumeFileData ? "[Uploaded resume stored locally]" : undefined }, null, 2);
-        const resumeDownload = app.resumeFileData ? `<a class="btn btn-outline-primary btn-sm" download="${escapeHtml(app.resumeFileName || "resume")}" href="${app.resumeFileData}"><i class="bi bi-download me-1"></i>Download Resume</a>` : "";
-        const resumeLink = app.resume ? `<a class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener" href="${escapeHtml(app.resume)}"><i class="bi bi-link-45deg me-1"></i>Resume URL</a>` : "";
+        const resumeDownload = /^data:(?:application\/(?:pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|octet-stream))?;base64,[a-z0-9+/=]+$/i.test(app.resumeFileData || "") ? `<a class="btn btn-outline-primary btn-sm" download="${escapeHtml(app.resumeFileName || "resume")}" href="${escapeHtml(app.resumeFileData)}"><i class="bi bi-download me-1"></i>Download Resume</a>` : "";
+        const resumeLink = /^https?:\/\//i.test(app.resume || "") ? `<a class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener" href="${escapeHtml(app.resume)}"><i class="bi bi-link-45deg me-1"></i>Resume URL</a>` : "";
         return `
         <div class="admin-list-item">
           <div class="d-flex flex-wrap justify-content-between gap-2 align-items-start">
@@ -314,5 +389,10 @@
     document.getElementById("restoreJobs").addEventListener("click", () => { window.DigiTrickJobs.saveJobs(window.DigiTrickJobs.seedJobs); renderAdminJobs(); resetForm(); });
     document.getElementById("clearApplications").addEventListener("click", () => { window.DigiTrickJobs.clearApplications(); renderApplications(); });
   </script>
+  <nav class="site-contact-actions" aria-label="Quick contact">
+    <a class="site-contact-mobile" href="mailto:Info@digitrick.in">Email Us</a>
+    <a href="https://wa.me/919161236758" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="site-contact-mobile" href="index.html#contact">Get Quote</a>
+  </nav>
 </body>
 </html>

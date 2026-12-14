@@ -130,7 +130,7 @@ def draw_footer(canvas, doc):
     canvas.line(18 * mm, 16 * mm, PAGE_W - 18 * mm, 16 * mm)
     canvas.setFillColor(MUTED)
     canvas.setFont("Helvetica", 7.5)
-    canvas.drawString(18 * mm, 10 * mm, "Digi Trick Consultancy | Website, App, Software, SEO, IT Training, Cloud, QA and Automation")
+    canvas.drawString(18 * mm, 10 * mm, "Digi Trick Consultancy | Web, App, Software, SEO, Training and Recruitment")
     canvas.drawRightString(PAGE_W - 18 * mm, 10 * mm, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -194,7 +194,7 @@ def build_story():
     story.append(Spacer(1, 32))
     story.append(p("COMPANY BROCHURE", styles["Kicker"]))
     story.append(p("Website, App, Software Development & IT Training Company in Lucknow", styles["CoverTitle"]))
-    story.append(p("Digi Trick Consultancy helps businesses, institutes, startups and professionals build a stronger digital presence with website development, mobile app development, custom software, SEO, digital marketing, IT training, cloud, QA and automation support.", styles["CoverSub"]))
+    story.append(p("Digi Trick Consultancy helps businesses and institutions build websites, online stores, apps and software, improve search visibility, train teams and recruit technical talent.", styles["CoverSub"]))
     story.append(Spacer(1, 10))
 
     metrics = [
@@ -206,7 +206,7 @@ def build_story():
     story.append(panel_table(metrics, [39 * mm] * 4, bg=PANEL))
     story.append(Spacer(1, 24))
     story.append(panel_table([[
-        p("<b>Call:</b> Contact Digi Trick Consultancy<br/><b>Email:</b> Info@digitrick.in<br/><b>Address:</b> B-49, Tej Kumar Plaza, Hazratganj, Lucknow. 226001", styles["Body"])
+        p("<b>Email:</b> Info@digitrick.in<br/><b>Website:</b> digitrick.in<br/><b>Address:</b> B-49, Tej Kumar Plaza, Hazratganj, Lucknow. 226001", styles["Body"])
     ]], [160 * mm], bg=colors.HexColor("#24393c")))
 
     story.append(PageBreak())
@@ -216,15 +216,12 @@ def build_story():
     story.append(p("Choose one focused service or combine multiple capabilities into one practical roadmap for your business.", styles["Muted"]))
     story.append(Spacer(1, 12))
     services = [
-        ("Website Development", "Responsive business websites, landing pages, service pages, local SEO pages, contact forms, maps, FAQs and launch-ready structure."),
+        ("Website &amp; E-commerce", "Responsive business websites and online stores with product catalogues, checkout and local SEO foundations."),
         ("App Development", "Android, iOS and cross-platform apps for bookings, education, ecommerce, field teams, support and internal workflows."),
         ("Software Development", "CRM tools, dashboards, reporting systems, admin panels, lead tracking, role-based access and workflow automation."),
         ("Digital Marketing & SEO", "Local SEO, service content, city pages, Google Business Profile direction, blogs, landing pages and campaign support."),
         ("IT Training & Internship", "Practical training for students, freshers and professionals with live project exposure and portfolio guidance."),
-        ("AI Automation & Chatbot", "FAQ chatbots, enquiry capture, enquiry handoff, lead routing, internal notifications and automation flows."),
-        ("E-commerce Solutions", "Product catalogue, checkout or enquiry flow, product SEO, order management and mobile commerce planning."),
-        ("Cloud & Deployment", "Hosting, deployment, SSL, backup planning, migration support and performance readiness."),
-        ("QA & Testing", "Functional, UI, mobile, form, link, checkout and production-readiness testing before launch."),
+        ("Training &amp; Recruitment", "Trainer deployment, technical programmes for colleges and employers, and support with recruiting for technical roles."),
     ]
     rows = []
     for i in range(0, len(services), 3):
@@ -277,7 +274,7 @@ def build_story():
     story.append(Spacer(1, 20))
 
     story.append(panel_table([[
-        p("<b><font color='#FFFFFF'>Ready to build a better digital presence?</font></b><br/>Contact Digi Trick Consultancy for website, app, software, SEO, training or automation support.<br/><br/><b>Send Enquiry</b> | <b>Send Enquiry</b><br/>Info@digitrick.in | digitrick.in", styles["Body"])
+        p("<b><font color='#FFFFFF'>Ready to discuss your project?</font></b><br/>Share your website, app, software, SEO, training or hiring requirements.<br/><br/><b>Send an enquiry:</b> Info@digitrick.in | digitrick.in", styles["Body"])
     ]], [160 * mm], bg=CYAN_DARK))
     return story
 
@@ -286,6 +283,8 @@ def main():
     doc = BaseDocTemplate(
         str(PDF_PATH),
         pagesize=A4,
+        title="Digi Trick Consultancy | Company Brochure",
+        author="Digi Trick Consultancy",
         rightMargin=18 * mm,
         leftMargin=18 * mm,
         topMargin=22 * mm,

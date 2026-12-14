@@ -15,7 +15,7 @@
   function toggleScrolled() {
     const selectBody = document.querySelector('body');
     const selectHeader = document.querySelector('#header');
-    if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
+    if (!selectHeader?.matches('.scroll-up-sticky, .sticky-top, .fixed-top')) return;
     window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
   }
 
@@ -28,7 +28,8 @@
   const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
 
   function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
+    const isOpen = document.body.classList.toggle('mobile-nav-active');
+    mobileNavToggleBtn.setAttribute('aria-expanded', String(isOpen));
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
   }
@@ -36,11 +37,29 @@
     mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
   }
 
+  const trainingMenu = document.querySelector('#navmenu .site-training-menu');
+  if (trainingMenu) {
+    document.addEventListener('click', (event) => {
+      if (!trainingMenu.contains(event.target)) trainingMenu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (trainingMenu.open) {
+        trainingMenu.open = false;
+        trainingMenu.querySelector('summary').focus();
+      } else if (mobileNavToggleBtn && document.body.classList.contains('mobile-nav-active')) {
+        mobileNavToogle();
+        mobileNavToggleBtn.focus();
+      }
+    });
+  }
+
   /**
    * Hide mobile nav on same-page/hash links
    */
   document.querySelectorAll('#navmenu a').forEach(navmenu => {
     navmenu.addEventListener('click', () => {
+      if (trainingMenu) trainingMenu.open = false;
       if (document.querySelector('.mobile-nav-active')) {
         mobileNavToogle();
       }
@@ -92,7 +111,8 @@
         duration: 600,
         easing: 'ease-in-out',
         once: true,
-        mirror: false
+        mirror: false,
+        disable: () => matchMedia('(prefers-reduced-motion: reduce)').matches
       });
     } else {
       document.querySelectorAll('[data-aos]').forEach((el) => {
@@ -118,16 +138,14 @@
    */
   function initSwiper() {
     document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
+      const configNode = swiperElement.querySelector(".swiper-config");
+      if (!configNode || typeof Swiper === 'undefined') return;
+      const config = JSON.parse(configNode.textContent.trim());
 
-      if (swiperElement.classList.contains("swiper-tab")) {
+      if (swiperElement.classList.contains("swiper-tab") && typeof initSwiperWithCustomPagination === 'function') {
         initSwiperWithCustomPagination(swiperElement, config);
       } else {
-        if (typeof Swiper !== 'undefined') {
-          new Swiper(swiperElement, config);
-        }
+        new Swiper(swiperElement, config);
       }
     });
   }
@@ -181,10 +199,26 @@
   /**
    * Frequently Asked Questions Toggle
    */
-  document.querySelectorAll('.faq-item h3, .faq-item .faq-toggle').forEach((faqItem) => {
-    faqItem.addEventListener('click', () => {
-      faqItem.parentNode.classList.toggle('faq-active');
-    });
+  document.querySelectorAll('.faq-item').forEach((item, index) => {
+    const heading = item.querySelector('h3');
+    const answer = item.querySelector('.faq-content');
+    if (!heading || !answer) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'site-faq-button';
+    button.append(...heading.childNodes);
+    heading.append(button);
+    answer.id ||= 'site-faq-answer-' + (index + 1);
+    button.setAttribute('aria-controls', answer.id);
+    const sync = () => button.setAttribute('aria-expanded', String(item.classList.contains('faq-active')));
+    const toggle = () => { item.classList.toggle('faq-active'); sync(); };
+    button.addEventListener('click', toggle);
+    const icon = item.querySelector('.faq-toggle');
+    if (icon) {
+      icon.setAttribute('aria-hidden', 'true');
+      icon.addEventListener('click', toggle);
+    }
+    sync();
   });
 
 })();

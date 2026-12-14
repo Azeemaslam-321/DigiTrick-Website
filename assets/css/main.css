@@ -1339,13 +1339,14 @@ section,
   line-height: 1.25;
 }
 
-.dt-services-pro .title a {
+.dt-services-pro .service-copy .title a {
   color: #ffffff;
   text-decoration: none;
 }
 
-.dt-services-pro .title a:hover {
-  color: #087f95;
+.dt-services-pro .service-copy .title a:hover,
+.dt-services-pro .service-copy .title a:focus-visible {
+  color: #a8f5f7;
 }
 
 .dt-services-pro .description {
@@ -1376,7 +1377,7 @@ section,
   position: absolute;
   left: 0;
   top: 0;
-  color: #0b95a8;
+  color: #72e5e9;
 }
 
 .dt-services-pro .service-link {
@@ -1386,9 +1387,15 @@ section,
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #087f95;
+  color: #8ceef1;
   font-weight: 800;
   text-decoration: none;
+}
+
+.dt-services-pro .service-link:hover,
+.dt-services-pro .service-link:focus-visible {
+  color: #fff;
+  text-decoration: underline;
 }
 
 .dt-services-pro .service-link i {

@@ -66,28 +66,32 @@
     .city-line { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .city-line span { border: 1px solid #cdeff4; background: #ffffff; color: #0b7285; border-radius: 8px; padding: 9px 12px; font-weight: 700; }
   </style>
+  <link href="assets/css/site-shared.css?v=audit-20261213" rel="stylesheet">
+  <script src="assets/js/site-navigation.js?v=audit-20261213" defer></script>
 </head>
 <body>
-  <header id="header" class="header d-flex align-items-center sticky-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
-      <a href="index.html" class="logo d-flex align-items-center me-auto">
-        <div class="logo-text">
-          <h1 class="sitename" style="margin:0; font-size:24px; font-weight:800; color:#000;">
-            Digi<span style="color:#0AE5E9;">Trick</span>
-          </h1>
-          <small style="font-size:13px; color:#6c757d;">Consultancy Services</small>
-        </div>
-      </a>
-      <nav id="navmenu" class="navmenu">
+  <header id="header" class="site-header">
+    <div class="site-header-inner">
+      <a class="site-wordmark" href="index.html" aria-label="Digi Trick Consultancy, home">Digi <span>Trick</span><small>Consultancy Services</small></a>
+      <button class="site-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <ul>
-          <li><a href="index.html#hero">Home</a></li>
-          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li>
+          <li>
+            <details class="site-training-menu">
+              <summary>Training</summary>
+              <div class="site-training-links">
+                <a href="corporate-training/index.html">Corporate &amp; College Training</a>
+                <a href="Training.html">Student Courses</a>
+              </div>
+            </details>
+          </li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
           <li><a href="blog.html">Blogs</a></li>
           <li><a href="index.html#contact">Contact</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
     </div>
   </header>
@@ -174,7 +178,7 @@
           <div class="col-lg-5" data-aos="fade-right">
             <span class="about-kicker">Company profile</span>
             <h2>A Lucknow IT consultancy focused on practical digital growth</h2>
-            <p>DigiTrick Consultancy is the flagship digital IT and training brand of Ashford Pvt. Ltd., delivering end-to-end software, digital growth, and technical training solutions across India.</p>
+            <p>Digi Trick Consultancy is the flagship digital IT and training brand of Ashford Pvt. Ltd., delivering end-to-end software, digital growth, and technical training solutions across India.</p>
             <p>Digi Trick Consultancy works with businesses that want a stronger online presence, clearer service communication and technology that supports day-to-day operations. We help clients move from scattered ideas to a proper digital structure: website pages, service content, enquiry flows, app screens, software modules, SEO basics and launch-ready communication.</p>
             <p>Our approach is simple: understand the requirement, organize the content, design the user journey, build clean pages or systems, test the important actions and keep the client informed. This makes the final work easier to use, easier to explain and easier to improve after launch.</p>
           </div>
@@ -359,43 +363,70 @@
     </section>
   </main>
 
-  <footer id="footer" class="footer dark-background">
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center"><span class="sitename">Digi Trick Consultancy</span></a>
-          <p class="mt-2 text-white-50" style="font-size: 0.9rem;">DigiTrick Consultancy is the flagship digital IT and training brand of Ashford Pvt. Ltd., delivering end-to-end software, digital growth, and technical training solutions across India.</p>
-          <div class="footer-contact pt-2">
-            <p>B-49, Tej Kumar Plaza,</p>
-            <p>Hazratganj, Lucknow. 226001</p>
-            
-            <p><strong>Email:</strong> <span><a href="mailto:Info@digitrick.in">Info@digitrick.in</a></span></p>
+  <footer id="footer" class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-grid">
+        <div class="site-footer-company">
+          <a class="site-footer-brand" href="index.html">Digi <span>Trick</span> Consultancy</a>
+          <p>A brand of Ashford Pvt. Ltd.</p>
+          <address>B-49, Tej Kumar Plaza, Hazratganj<br>Lucknow, Uttar Pradesh 226001</address>
+          <a href="mailto:Info@digitrick.in">Info@digitrick.in</a>
+          <div class="site-footer-social">
+            <a href="https://www.linkedin.com/company/digi-trick-consultancy" aria-label="Digi Trick on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/digitrickconsultancy/" aria-label="Digi Trick on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="https://x.com/Digi_Trick" aria-label="Digi Trick on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
           </div>
         </div>
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Useful Links</h4>
-          <ul><li><a href="index.html#hero">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blogs</a></li></ul>
+        <div>
+          <h2>Company</h2>
+          <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+          </ul>
         </div>
-        <div class="col-lg-3 col-md-4 footer-links">
-          <h4>Our Services</h4>
-          <ul><li><a href="webdevelopment.html">Web Development</a></li><li><a href="appdevelopment.html">App Development</a></li><li><a href="software-development.html">Software Development</a></li><li><a href="digital-marketing.html">Digital Marketing</a></li></ul>
+        <div>
+          <h2>IT Services</h2>
+          <ul>
+          <li><a href="webdevelopment.html">Website &amp; E-commerce</a></li>
+          <li><a href="webdevelopment.html#web-projects">Website Projects</a></li>
+          <li><a href="appdevelopment.html">App Development</a></li>
+          <li><a href="software-development.html">Software Development</a></li>
+          <li><a href="digital-marketing.html">Digital Marketing &amp; SEO</a></li>
+          <li><a href="service-details.html">IT Consulting &amp; Support</a></li>
+          </ul>
         </div>
-        <div class="col-lg-3 col-md-12 footer-newsletter">
-          <h4>Need Consultation?</h4>
-          <p>Share your requirement for website, app, software, SEO or training support.</p>
-          <a class="btn btn-primary" href="index.html#contact">Contact Us</a>
+        <div>
+          <h2>Training &amp; Hiring</h2>
+          <ul>
+          <li><a href="corporate-training/index.html">Corporate &amp; College Training</a></li>
+          <li><a href="corporate-training/index.html#request-a-trainer">Request a Trainer</a></li>
+          <li><a href="Training.html">Student Courses</a></li>
+          <li><a href="Recruitment.html">Recruitment Services</a></li>
+          <li><a href="request-talent.html">Request Talent</a></li>
+          </ul>
         </div>
       </div>
-    </div>
-    <div class="container copyright text-center mt-4">
-      <p>© 2026 Ashford Pvt. Ltd. All Rights Reserved. (Operating as DigiTrick Consultancy)</p>
-      <div class="credits">Designed & Developed by <a href="https://digitrick.in/">Digi Trick Consultancy</a></div>
+      <div class="site-footer-bottom">
+        <p>&copy; 2026 Ashford Pvt. Ltd. All rights reserved.</p>
+        <div>
+          <a href="privacypolicy.html">Privacy Policy</a>
+          <a href="termsofservice.html">Terms of Service</a>
+        </div>
+      </div>
     </div>
   </footer>
 
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/js/main.js?v=20260713"></script>
+  <script src="assets/js/main.js?v=audit-20261213"></script>
+  <nav class="site-contact-actions" aria-label="Quick contact">
+    <a class="site-contact-mobile" href="mailto:Info@digitrick.in">Email Us</a>
+    <a href="https://wa.me/919161236758" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="site-contact-mobile" href="index.html#contact">Get Quote</a>
+  </nav>
 </body>
 </html>
 

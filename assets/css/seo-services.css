@@ -47,6 +47,21 @@ a {
   overflow: hidden;
 }
 
+.dt-service-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+  color: #d5e1e4;
+}
+
+.dt-service-breadcrumb li + li::before { content: "/"; margin-inline-end: 9px; color: #8cabb4; }
+.dt-service-breadcrumb a { color: #8beaed; text-decoration: underline; text-underline-offset: 3px; }
+.dt-service-breadcrumb a:hover { color: #fff; }
+
 .dt-hero h1 {
   font-size: clamp(34px, 4vw, 56px);
   line-height: 1.12;
@@ -60,6 +75,7 @@ a {
   max-width: 760px;
   color: #d5dde5;
 }
+.dt-hero .text-secondary { color: #aebdca !important; }
 
 .dt-kicker {
   display: inline-flex;
@@ -188,6 +204,35 @@ a {
 
 .dt-card.compact {
   padding: 22px;
+}
+
+.dt-project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 8px;
+  background: #272727;
+}
+
+.dt-project-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: auto;
+  color: #0ae5e9;
+  font-weight: 700;
+}
+
+.dt-project-link:hover, .dt-project-link:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.dt-project-link:focus-visible {
+  outline: 2px solid #0ae5e9;
+  outline-offset: 2px;
 }
 
 .dt-band {
@@ -521,6 +566,7 @@ a {
 }
 
 /* Realistic Certificate Mockup Container */
+.dt-certificate-section { overflow-x: clip; }
 .dt-certificate-frame {
   background: linear-gradient(135deg, #0f172a, #111827);
   border: 8px solid #1e293b;
@@ -548,6 +594,14 @@ a {
   justify-content: center;
   font-size: 1.8rem;
   box-shadow: 0 0 20px rgba(10, 229, 233, 0.4);
+}
+
+@media (max-width: 575px) {
+  .dt-certificate-frame { border-width: 4px; padding: 12px; }
+  .dt-cert-inner-border { padding: 12px; }
+  .dt-cert-meta { justify-content: center !important; }
+  .dt-cert-meta .badge { white-space: normal; }
+  .dt-cert-seal { flex: 0 0 44px; height: 44px; font-size: 1.2rem; }
 }
 
 /* Card Hover Enhancements */

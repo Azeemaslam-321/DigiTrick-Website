@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services | Website, App, Software, Digital Marketing & IT Training</title>
-  <meta name="description" content="Explore Digi Trick Consultancy services including website development, app development, software solutions, digital marketing, SEO, IT training and internships in Lucknow.">
+  <title>Services | Website, App, Software, Digital Marketing & IT Training | Digi Trick Consultancy</title>
+  <meta name="description" content="Explore website and e-commerce development, mobile apps, custom software, digital marketing, and technical training from Digi Trick Consultancy in Lucknow.">
   <link rel="canonical" href="https://digitrick.in/services.html">
   <meta property="og:title" content="Services | Website, App, Software, Digital Marketing & IT Training">
-  <meta property="og:description" content="Website development, app development, software solutions, digital marketing, SEO, IT training and internships in Lucknow.">
+  <meta property="og:description" content="Website and e-commerce development, mobile apps, custom software, digital marketing, and technical training in Lucknow.">
   <meta property="og:image" content="https://digitrick.in/assets/img/Logo.jpg">
   <meta property="og:url" content="https://digitrick.in/services.html">
   <meta property="og:type" content="website">
@@ -109,7 +109,7 @@
     .service-card-footer .btn-enquiry:hover i {
       color: #0f172a !important;
     }
-    .service-card-footer .link-details {
+    .service-pro-card .link-details {
       color: #0AE5E9;
       font-size: 13px;
       font-weight: 700;
@@ -119,10 +119,11 @@
       gap: 4px;
       transition: all 0.2s ease;
     }
-    .service-card-footer .link-details:hover {
+    .service-pro-card .link-details:hover,
+    .service-pro-card .link-details:focus-visible {
       color: #ffffff;
     }
-    .service-card-footer .link-details i {
+    .service-pro-card .link-details i {
       font-size: 14px;
       color: inherit !important;
       background: none !important;
@@ -131,12 +132,12 @@
       margin: 0 !important;
       transition: transform 0.2s ease;
     }
-    .service-card-footer .link-details:hover i {
+    .service-pro-card .link-details:hover i {
       transform: translateX(4px);
     }
 
     .service-tag { display: inline-block; font-size: 12px; font-weight: 800; color: #0AE5E9; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
-    .service-band { background: #111827; }
+    .service-band { --heading-color: #f8fafc; --default-color: #dce5ed; background: #111827; }
 
     .service-detail-panel {
       border: 1px solid rgba(10, 229, 233, 0.2);
@@ -170,57 +171,50 @@
     .service-large-panel p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; }
 
     .addon-box {
-      border: 1px solid rgba(10, 229, 233, 0.2);
-      border-radius: 12px;
-      padding: 22px;
-      background: #111827;
+      border: 1px solid #cfdfdf;
+      border-inline-start: 4px solid #008695;
+      border-radius: 8px;
+      padding: 18px 20px;
+      background: #f3f9fa;
       height: 100%;
     }
-    .addon-box h3 { color: #ffffff; font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-    .addon-box p { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 0; }
-
-    .service-mini-grid span {
-      display: inline-block;
-      border: 1px solid rgba(10, 229, 233, 0.3);
-      background: rgba(10, 229, 233, 0.08);
-      color: #0AE5E9;
-      border-radius: 999px;
-      padding: 7px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      margin: 4px;
-    }
+    .addon-box > i { display: inline-block; margin-bottom: 8px; color: #006575; font-size: 1.25rem; }
+    .addon-box h3 { color: #173236; font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .addon-box p { color: #43575c; font-size: 0.95rem; line-height: 1.6; margin-bottom: 0; }
+    .service-addons .service-tag { color: #006575; }
     .service-large-panel h3 { font-size: 23px; font-weight: 800; margin-bottom: 12px; }
     .service-large-panel i { color: #0b95a8; font-size: 34px; margin-bottom: 16px; display: inline-block; }
-    .service-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .service-mini-grid span { border: 1px solid #d9eef2; border-radius: 8px; background: #fff; padding: 12px 14px; color: #0b7285; font-weight: 700; }
-    .addon-box { border-left: 4px solid #0AE5E9; padding: 18px 20px; background: #ffffff; box-shadow: 0 12px 28px rgba(15,23,42,.05); height: 100%; }
-    .addon-box h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-    @media (max-width: 576px) { .service-mini-grid { grid-template-columns: 1fr; } }
+    .service-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; padding: 0; margin: 22px 0 0; list-style: none; }
+    .service-mini-grid li { display: flex; align-items: start; gap: 8px; color: #344b50; font-size: 0.9rem; }
+    .service-mini-grid i { color: #006575; }
     @media (max-width: 768px) { .service-table .row-line { grid-template-columns: 1fr; } }
   </style>
+  <link href="assets/css/site-shared.css?v=audit-20261213" rel="stylesheet">
+  <script src="assets/js/site-navigation.js?v=audit-20261213" defer></script>
 </head>
 <body>
-  <header id="header" class="header d-flex align-items-center sticky-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
-      <a href="index.html" class="logo d-flex align-items-center me-auto">
-        <div class="logo-text">
-          <h1 class="sitename" style="margin:0; font-size:24px; font-weight:800; color:#000;">
-            Digi<span style="color:#0AE5E9;">Trick</span>
-          </h1>
-          <small style="font-size:13px; color:#6c757d;">Consultancy Services</small>
-        </div>
-      </a>
-      <nav id="navmenu" class="navmenu">
+  <header id="header" class="site-header">
+    <div class="site-header-inner">
+      <a class="site-wordmark" href="index.html" aria-label="Digi Trick Consultancy, home">Digi <span>Trick</span><small>Consultancy Services</small></a>
+      <button class="site-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <ul>
-          <li><a href="index.html#hero">Home</a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="services.html" class="active">Services</a></li>
-          <li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li>
+          <li><a href="services.html" class="active" aria-current="page">Services</a></li>
+          <li>
+            <details class="site-training-menu">
+              <summary>Training</summary>
+              <div class="site-training-links">
+                <a href="corporate-training/index.html">Corporate &amp; College Training</a>
+                <a href="Training.html">Student Courses</a>
+              </div>
+            </details>
+          </li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
           <li><a href="blog.html">Blogs</a></li>
           <li><a href="index.html#contact">Contact</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
     </div>
   </header>
@@ -258,15 +252,40 @@
       </div>
       <div class="container">
         <div class="row gy-4">
-          <div class="col-lg-4 col-md-6" data-aos="fade-up"><div class="service-pro-card"><i class="bi bi-laptop card-main-icon"></i><h3><a href="index.html#contact">Website Development</a></h3><p>Professional business websites, landing pages, portfolio sites, local SEO pages and web applications that clearly explain your services and convert visitors into enquiries.</p><ul class="service-list"><li>Responsive UI and fast-loading sections</li><li>SEO title, description and heading structure</li><li>Contact, enquiry-ready CTA, forms and map sections</li><li>Service pages for city and business keywords</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="webdevelopment.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+            <div class="service-pro-card">
+              <i class="bi bi-person-video3 card-main-icon" aria-hidden="true"></i>
+              <h3><a href="corporate-training/">Corporate &amp; College Training</a></h3>
+              <p>Trainer sourcing, technical upskilling and college programmes delivered onsite, online or in a hybrid format.</p>
+              <ul class="service-list"><li>Trainer screening and deployment</li><li>Corporate onboarding and upskilling</li><li>Semester programmes, bootcamps and placement readiness</li></ul>
+              <div class="service-card-footer">
+                <a class="btn-enquiry" href="corporate-training/#request-a-trainer">Request a Trainer</a>
+                <a class="link-details" href="corporate-training/">View Details <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+            <div class="service-pro-card" data-service-page="webdevelopment.html">
+              <i class="bi bi-laptop card-main-icon" aria-hidden="true"></i>
+              <h3><a href="webdevelopment.html">Website &amp; E-commerce Development</a></h3>
+              <p>Build a business website for enquiries or an online store where customers can browse products, place orders and pay.</p>
+              <ul class="service-list">
+                <li>Responsive websites, landing pages and enquiry forms</li>
+                <li>Product catalogues, categories and variants</li>
+                <li>Cart, checkout and payment gateway integration</li>
+                <li>Product SEO, stock updates and order management</li>
+              </ul>
+              <p><a class="link-details" href="webdevelopment.html#web-projects">View Website Projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
+              <div class="service-card-footer">
+                <a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill" aria-hidden="true"></i>Send Enquiry</a>
+                <a class="link-details" href="webdevelopment.html#e-commerce">E-commerce details <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="service-pro-card"><i class="bi bi-phone card-main-icon"></i><h3><a href="index.html#contact">App Development</a></h3><p>Android, iOS and cross-platform app planning for education, e-commerce, bookings, field teams, internal staff and customer engagement workflows.</p><ul class="service-list"><li>Feature planning and user journey mapping</li><li>Mobile UI screens and admin panel planning</li><li>API, dashboard and notification support</li><li>Launch-ready testing and improvement roadmap</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="appdevelopment.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="service-pro-card"><i class="bi bi-code-square card-main-icon"></i><h3><a href="index.html#contact">Software Development</a></h3><p>Custom software for teams that want to reduce manual work, organize records and manage business operations from one structured system.</p><ul class="service-list"><li>CRM, leads and follow-up management</li><li>Dashboards, reports and role-based access</li><li>Workflow tools for approvals and tasks</li><li>Data forms, exports and admin controls</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="software-development.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up"><div class="service-pro-card"><i class="bi bi-graph-up-arrow card-main-icon"></i><h3><a href="index.html#contact">Digital Marketing & SEO</a></h3><p>Marketing support for businesses that need better local visibility, stronger search pages and content that answers real customer questions.</p><ul class="service-list"><li>Local SEO and Google Business Profile support</li><li>Keyword planning for services and cities</li><li>Blog topics, landing pages and internal links</li><li>Lead-generation CTA and campaign pages</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="digital-marketing.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="service-pro-card"><i class="bi bi-mortarboard card-main-icon"></i><h3><a href="index.html#contact">IT Training & Internship</a></h3><p>Practical IT training and internship guidance designed for students, freshers, working professionals and corporate teams who need real project exposure.</p><ul class="service-list"><li>Web, app, software, QA, cloud and marketing basics</li><li>Live project tasks and portfolio guidance</li><li>Interview preparation and workplace habits</li><li>Online and offline learning options</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="Training.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="service-pro-card"><i class="bi bi-cpu card-main-icon"></i><h3><a href="index.html#contact">AI Automation & Chatbot</a></h3><p>Add-on automation for websites, apps and support teams that need faster enquiry handling and fewer repetitive manual replies.</p><ul class="service-list"><li>FAQ chatbot and lead capture flows</li><li>enquiry handoff and enquiry routing</li><li>Internal notification and follow-up automation</li><li>Knowledge base planning for support teams</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="ai-automation.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up"><div class="service-pro-card"><i class="bi bi-bag-check card-main-icon"></i><h3><a href="index.html#contact">E-commerce Solutions</a></h3><p>Online store setup and e-commerce experience planning for product catalogues, service bookings, payment flows and order enquiries.</p><ul class="service-list"><li>Catalogue and category structure</li><li>Checkout and order flow planning</li><li>Product SEO and conversion sections</li><li>Inventory and admin workflow guidance</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="EcommerceSolution.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="service-pro-card"><i class="bi bi-cloud-check card-main-icon"></i><h3><a href="index.html#contact">Cloud Solutions</a></h3><p>Hosting, deployment and cloud planning support for websites, applications and growing software systems that need reliability and scalability.</p><ul class="service-list"><li>Deployment and hosting guidance</li><li>Backup and access planning</li><li>Cloud migration support</li><li>Performance and uptime-focused setup</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="cloud.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="service-pro-card"><i class="bi bi-bug card-main-icon"></i><h3><a href="index.html#contact">QA & Testing</a></h3><p>Quality assurance support before launch so websites, apps and software systems work properly across devices, forms and user journeys.</p><ul class="service-list"><li>Functional and UI testing</li><li>Bug reports and retesting</li><li>Form, CTA and mobile checks</li><li>Release-readiness review</li></ul><div class="service-card-footer"><a class="btn-enquiry" href="index.html#contact"><i class="bi bi-envelope-paper-fill"></i>Send Enquiry</a><a class="link-details" href="Testing.html">View Details <i class="bi bi-arrow-right"></i></a></div></div></div>
         </div>
       </div>
     </section>
@@ -274,7 +293,7 @@
     <section class="section">
       <div class="container section-title" data-aos="fade-up">
         <h2>Service Packages Can Include</h2>
-        <p>Depending on your goal, we can combine design, development, SEO, automation, content and training into one clear delivery plan.</p>
+        <p>Combine design, development, SEO, content and training around the needs of your project.</p>
       </div>
       <div class="container">
         <div class="row gy-4">
@@ -294,12 +313,11 @@
           <p class="mx-auto" style="max-width: 850px;">We do not treat every project as the same template. A website needs trust and enquiry flow. An app needs repeat user convenience. Software needs clean operations. SEO needs useful content and technical structure. Training needs practical exposure.</p>
         </div>
         <div class="row gy-4">
-          <div class="col-lg-6" data-aos="fade-up"><div class="service-large-panel"><i class="bi bi-window-stack"></i><h3>Website development for business enquiries</h3><p>We build websites that explain your work clearly, guide visitors to the right service and make contact easy. The content can include homepage messaging, about section, detailed service pages, city keyword sections, FAQs, testimonials, contact details, map area, Enquiry links and conversion-focused CTAs.</p><ul class="service-list"><li>Best for local businesses, institutes, agencies, clinics, consultants and service providers.</li><li>Useful when you need Google-ready pages, better trust and more direct enquiries.</li><li>Can include city pages for Lucknow, Kanpur, Noida, Delhi and other target markets.</li></ul></div></div>
+          <div class="col-lg-6" data-aos="fade-up"><div class="service-large-panel"><i class="bi bi-window-stack"></i><h3>Websites for business enquiries and online sales</h3><p>We build business websites that explain your services and make contact easy. For retailers and brands, we also build online stores around how customers find products, check out and follow their orders.</p><ul class="service-list"><li>Service pages, enquiry forms and local SEO for businesses and institutes.</li><li>Product catalogues with categories, filters and variants.</li><li>Checkout, payment integration and order management based on your store requirements.</li></ul></div></div>
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="80"><div class="service-large-panel"><i class="bi bi-phone"></i><h3>App development for customer and team workflows</h3><p>App development is useful when your users need repeat access, notifications, booking, tracking, learning, ordering or account-based interaction. We plan the screens, user roles, admin panel, content flow, API needs and launch roadmap before development so the app is useful beyond the first version.</p><ul class="service-list"><li>Customer apps for booking, ecommerce, education, service requests and updates.</li><li>Internal apps for field teams, attendance, leads, tasks and reporting.</li><li>Admin panels for managing content, users, orders, enquiries and notifications.</li></ul></div></div>
           <div class="col-lg-6" data-aos="fade-up"><div class="service-large-panel"><i class="bi bi-code-slash"></i><h3>Software development for organized operations</h3><p>Custom software helps when manual work, spreadsheets, repeated follow-ups or scattered records are slowing the team down. We can plan dashboards, CRM modules, role-based access, reports, task workflows, status tracking, exports and data forms according to the business process.</p><ul class="service-list"><li>Lead management, admission tracking, billing support, inventory views and reporting.</li><li>Role-based dashboards for owners, managers, staff and support teams.</li><li>Automation-ready structure for reminders, notifications and follow-ups.</li></ul></div></div>
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="80"><div class="service-large-panel"><i class="bi bi-megaphone"></i><h3>Digital marketing and SEO for visibility</h3><p>SEO and digital marketing work best when the website has strong content. We help structure service pages, local city content, blog topics, internal links, metadata, Google Business Profile support and landing pages so users and search engines understand what the business offers.</p><ul class="service-list"><li>Local SEO for Lucknow, Kanpur, Noida, Delhi NCR and service-area searches.</li><li>Blog planning for questions customers actually search before contacting you.</li><li>Campaign pages with clear CTA, enquiry detail, form and offer messaging.</li></ul></div></div>
           <div class="col-lg-6" data-aos="fade-up"><div class="service-large-panel"><i class="bi bi-mortarboard"></i><h3>IT training and internship for practical learning</h3><p>Our training content is focused on real project understanding. Students and professionals can learn how websites, apps, software, testing, cloud basics, SEO and digital marketing connect in actual work. The aim is to build confidence, portfolio quality and interview readiness.</p><ul class="service-list"><li>Project tasks, assignments, portfolio guidance and workplace communication.</li><li>Training support for web development, app basics, software logic, QA and marketing.</li><li>Useful for freshers, students, career switchers and college internship batches.</li></ul></div></div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="80"><div class="service-large-panel"><i class="bi bi-robot"></i><h3>AI automation and chatbot as an add-on</h3><p>Automation is useful when the same questions, lead routing, follow-ups or support responses happen again and again. We can plan chatbot flows, FAQ responses, enquiry capture, enquiry handoff, notifications and internal follow-up logic based on your actual services.</p><ul class="service-list"><li>Website FAQ chatbot for service questions and lead capture.</li><li>Internal follow-up reminders for enquiry and sales teams.</li><li>Knowledge base planning so replies stay consistent and useful.</li></ul></div></div>
         </div>
       </div>
     </section>
@@ -336,33 +354,35 @@
       </div>
       <div class="container">
         <div class="service-table" data-aos="fade-up">
-          <div class="row-line"><strong>Website Development</strong><span>Homepage, about, services, contact, city SEO pages, FAQ sections, forms, map, speed-friendly sections, responsive layout and metadata.</span><span>Best for business enquiries and local SEO.</span></div>
+          <div class="row-line"><strong>Website &amp; E-commerce Development</strong><span>Responsive pages, enquiry forms, product catalogues, cart and checkout, payments and order management.</span><span>Best for business enquiries and online sales.</span></div>
           <div class="row-line"><strong>App Development</strong><span>User flow, screen planning, customer app, admin panel, API planning, notification flow, testing and launch roadmap.</span><span>Best for mobile-first customer journeys.</span></div>
           <div class="row-line"><strong>Software Development</strong><span>CRM, dashboards, user roles, reports, lead tracking, task workflows, exports, searchable records and admin controls.</span><span>Best for internal operations.</span></div>
           <div class="row-line"><strong>Digital Marketing</strong><span>SEO audit, local keywords, Google Business Profile support, blog structure, landing pages, content plan and conversion CTAs.</span><span>Best for visibility and leads.</span></div>
           <div class="row-line"><strong>IT Training</strong><span>Course planning, live tasks, project practice, internship guidance, portfolio support and interview preparation basics.</span><span>Best for students and professionals.</span></div>
-          <div class="row-line"><strong>Automation</strong><span>FAQ flows, chatbot planning, lead capture, routing, notifications, follow-up logic and support workflow automation.</span><span>Best for reducing repetitive work.</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section service-addons" id="add-on-services" aria-labelledby="service-addons-title">
       <div class="container">
         <div class="row gy-4 align-items-start">
           <div class="col-lg-5" data-aos="fade-right">
             <span class="service-tag">Add-on services</span>
-            <h2>Extra support that makes the project stronger</h2>
-            <p>Many websites fail because they only have a design and no depth. We can add practical supporting work so the site is more useful for visitors, clearer for Google and easier for the business team to manage.</p>
-            <div class="service-mini-grid">
-              <span>FAQ writing</span><span>Schema basics</span><span>Blog topics</span><span>Landing pages</span><span>City content</span><span>CTA cleanup</span><span>Enquiry links</span><span>Mobile review</span>
-            </div>
+            <h2 id="service-addons-title">Support before and after launch</h2>
+            <p>Improve the content, enquiry flow and upkeep of a new or existing site. We agree the scope and priorities with your team before work starts.</p>
+            <ul class="service-mini-grid">
+              <li><i class="bi bi-check2" aria-hidden="true"></i>FAQ writing</li><li><i class="bi bi-check2" aria-hidden="true"></i>Structured data</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Blog planning</li><li><i class="bi bi-check2" aria-hidden="true"></i>Landing pages</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Local content</li><li><i class="bi bi-check2" aria-hidden="true"></i>Enquiry buttons</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Form and link checks</li><li><i class="bi bi-check2" aria-hidden="true"></i>Mobile review</li>
+            </ul>
           </div>
           <div class="col-lg-7" data-aos="fade-left">
             <div class="row gy-4">
-              <div class="col-md-6"><div class="addon-box"><h3>SEO content expansion</h3><p>We add service explanations, customer pain points, city mentions, FAQs, internal links and page sections that make the site stronger for organic search.</p></div></div>
-              <div class="col-md-6"><div class="addon-box"><h3>Conversion improvement</h3><p>We review whether visitors can quickly call, submit a requirement, understand pricing direction, view service details and trust the company.</p></div></div>
-              <div class="col-md-6"><div class="addon-box"><h3>Maintenance support</h3><p>We can update content, add new services, improve pages, fix broken links, add new blogs and keep contact information fresh.</p></div></div>
-              <div class="col-md-6"><div class="addon-box"><h3>Launch cleanup</h3><p>We check titles, descriptions, sitemap, robots, schema, navigation, footer, enquiry details, page links, mobile spacing and production readiness.</p></div></div>
+              <div class="col-md-6"><article class="addon-box"><i class="bi bi-search" aria-hidden="true"></i><h3>SEO content expansion</h3><p>Strengthen service pages with useful FAQs, relevant local information and links that help visitors find the right service.</p></article></div>
+              <div class="col-md-6"><article class="addon-box"><i class="bi bi-cursor" aria-hidden="true"></i><h3>Enquiry flow improvements</h3><p>Review service details, quote buttons and forms on mobile so customers can take the next step without getting stuck.</p></article></div>
+              <div class="col-md-6"><article class="addon-box"><i class="bi bi-tools" aria-hidden="true"></i><h3>Website maintenance</h3><p>Update service information, publish new content and fix broken links as your business changes.</p></article></div>
+              <div class="col-md-6"><article class="addon-box"><i class="bi bi-clipboard-check" aria-hidden="true"></i><h3>Pre-launch checks</h3><p>Verify mobile layouts, form delivery, navigation, redirects and search metadata before publishing.</p></article></div>
             </div>
           </div>
         </div>
@@ -375,7 +395,7 @@
           <div class="col-lg-5" data-aos="fade-right">
             <h2>How we decide the right service plan</h2>
             <p>Not every business needs everything at once. We first understand whether your immediate need is visibility, lead generation, online credibility, customer convenience, internal process improvement or practical training.</p>
-            <p>After that, we suggest a focused plan. For example, a local business may need website + local SEO first, while an institute may need website + training pages + enquiry automation. A growing team may need custom software before marketing.</p>
+            <p>We then suggest a plan. A local business may need a website with local SEO, a retailer may need an online store, and an institute may need course pages and an admissions enquiry form.</p>
           </div>
           <div class="col-lg-7" data-aos="fade-left">
             <div class="row gy-4">
@@ -412,8 +432,8 @@
       </div>
       <div class="container">
         <div class="row gy-4">
-          <div class="col-md-6" data-aos="fade-up"><div class="service-faq-item"><h3>Which service should I start with?</h3><p>If you do not have a strong online presence, start with a professional website and local SEO structure. If your daily work is messy, start with software or automation.</p></div></div>
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="100"><div class="service-faq-item"><h3>Can one project include website, SEO and automation?</h3><p>Yes. We can combine website pages, SEO content, forms, chatbot flow and lead routing into one connected delivery plan.</p></div></div>
+          <div class="col-md-6" data-aos="fade-up"><div class="service-faq-item"><h3>Which service should I start with?</h3><p>Start with a business website and local SEO if your priority is enquiries. For online sales, start with product pages and checkout. If you need to improve daily operations, start with custom software.</p></div></div>
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="100"><div class="service-faq-item"><h3>Can an existing website add an online store?</h3><p>Yes. We review your current platform, products and order flow, then recommend whether to add a store or rebuild the shop section.</p></div></div>
           <div class="col-md-6" data-aos="fade-up" data-aos-delay="200"><div class="service-faq-item"><h3>Do you create city-wise pages?</h3><p>Yes, but we avoid thin doorway pages. Each city page should have unique local problems, service details, FAQs and CTA content.</p></div></div>
           <div class="col-md-6" data-aos="fade-up" data-aos-delay="300"><div class="service-faq-item"><h3>Can you improve existing pages?</h3><p>Yes. We can update titles, content, layout, Enquiry links, footer, schema, sitemap, service details and mobile responsiveness.</p></div></div>
         </div>
@@ -423,60 +443,87 @@
     <section class="section">
       <div class="container text-center" data-aos="zoom-in">
         <h2>Need help choosing the right service?</h2>
-        <p class="mb-4">Tell us your goal and we will suggest a practical plan for website, app, software, SEO, training or automation.</p>
+        <p class="mb-4">Tell us about your website, online store, app, software, marketing or training requirements.</p>
         <a class="btn btn-primary btn-lg me-2" href="index.html#contact">Send Enquiry</a>
         <a class="btn btn-outline-primary btn-lg" href="mailto:Info@digitrick.in">Email Us</a>
       </div>
     </section>
   </main>
 
-  <footer id="footer" class="footer dark-background">
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center"><span class="sitename">Digi Trick Consultancy</span></a>
-          <p class="mt-2 text-white-50" style="font-size: 0.9rem;">DigiTrick Consultancy is the flagship digital IT and training brand of Ashford Pvt. Ltd., delivering end-to-end software, digital growth, and technical training solutions across India.</p>
-          <div class="footer-contact pt-2">
-            <p>B-49, Tej Kumar Plaza,</p>
-            <p>Hazratganj, Lucknow. 226001</p>
-            
-            <p><strong>Email:</strong> <span><a href="mailto:Info@digitrick.in">Info@digitrick.in</a></span></p>
+  <footer id="footer" class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-grid">
+        <div class="site-footer-company">
+          <a class="site-footer-brand" href="index.html">Digi <span>Trick</span> Consultancy</a>
+          <p>A brand of Ashford Pvt. Ltd.</p>
+          <address>B-49, Tej Kumar Plaza, Hazratganj<br>Lucknow, Uttar Pradesh 226001</address>
+          <a href="mailto:Info@digitrick.in">Info@digitrick.in</a>
+          <div class="site-footer-social">
+            <a href="https://www.linkedin.com/company/digi-trick-consultancy" aria-label="Digi Trick on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/digitrickconsultancy/" aria-label="Digi Trick on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="https://x.com/Digi_Trick" aria-label="Digi Trick on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
           </div>
         </div>
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Useful Links</h4>
-          <ul><li><a href="index.html#hero">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="jobs.html">Browse Jobs</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blogs</a></li></ul>
+        <div>
+          <h2>Company</h2>
+          <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+          </ul>
         </div>
-        <div class="col-lg-3 col-md-4 footer-links">
-          <h4>Our Services</h4>
-          <ul><li><a href="webdevelopment.html">Web Development</a></li><li><a href="appdevelopment.html">App Development</a></li><li><a href="software-development.html">Software Development</a></li><li><a href="digital-marketing.html">Digital Marketing</a></li></ul>
+        <div>
+          <h2>IT Services</h2>
+          <ul>
+          <li><a href="webdevelopment.html">Website &amp; E-commerce</a></li>
+          <li><a href="webdevelopment.html#web-projects">Website Projects</a></li>
+          <li><a href="appdevelopment.html">App Development</a></li>
+          <li><a href="software-development.html">Software Development</a></li>
+          <li><a href="digital-marketing.html">Digital Marketing &amp; SEO</a></li>
+          <li><a href="service-details.html">IT Consulting &amp; Support</a></li>
+          </ul>
         </div>
-        <div class="col-lg-3 col-md-12 footer-newsletter">
-          <h4>Need Consultation?</h4>
-          <p>Get a practical digital roadmap for your business.</p>
-          <a class="btn btn-primary" href="index.html#contact">Contact Us</a>
+        <div>
+          <h2>Training &amp; Hiring</h2>
+          <ul>
+          <li><a href="corporate-training/index.html">Corporate &amp; College Training</a></li>
+          <li><a href="corporate-training/index.html#request-a-trainer">Request a Trainer</a></li>
+          <li><a href="Training.html">Student Courses</a></li>
+          <li><a href="Recruitment.html">Recruitment Services</a></li>
+          <li><a href="request-talent.html">Request Talent</a></li>
+          </ul>
         </div>
       </div>
-    </div>
-    <div class="container copyright text-center mt-4">
-      <p>© 2026 Ashford Pvt. Ltd. All Rights Reserved. (Operating as DigiTrick Consultancy)</p>
-      <div class="credits">Designed & Developed by <a href="https://digitrick.in/">Digi Trick Consultancy</a></div>
+      <div class="site-footer-bottom">
+        <p>&copy; 2026 Ashford Pvt. Ltd. All rights reserved.</p>
+        <div>
+          <a href="privacypolicy.html">Privacy Policy</a>
+          <a href="termsofservice.html">Terms of Service</a>
+        </div>
+      </div>
     </div>
   </footer>
 
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/js/main.js?v=20260713"></script>
+  <script src="assets/js/main.js?v=audit-20261213"></script>
   <script>
     document.querySelectorAll('.service-pro-card').forEach(card => {
       card.style.cursor = 'pointer';
       card.addEventListener('click', function(e) {
-        if (!e.target.closest('a') || e.target.closest('a').getAttribute('href') === 'index.html#contact') {
-          window.location.href = 'index.html#contact';
+        if (!e.target.closest('a')) {
+          window.location.href = card.dataset.servicePage || 'index.html#contact';
         }
       });
     });
   </script>
+  <nav class="site-contact-actions" aria-label="Quick contact">
+    <a class="site-contact-mobile" href="mailto:Info@digitrick.in">Email Us</a>
+    <a href="https://wa.me/919161236758" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="site-contact-mobile" href="index.html#contact">Get Quote</a>
+  </nav>
 </body>
 </html>
 
